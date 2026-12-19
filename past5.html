@@ -116,8 +116,7 @@
 	</main>
 	<footer>NEXTSTEP · โอกาสใหม่ เริ่มต้นได้ทุกวัน</footer>
 	<script>
-		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
-		const apiBase=`http://${apiHost}:8765`;
+		const apiBase="";
 		function getLandingPage(session){
 			return new URL(session.isAdmin?"profile.html":"my-profile.html",location.href).href;
 		}

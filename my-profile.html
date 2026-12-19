@@ -82,8 +82,7 @@
 	<footer>ข้อมูลโปรไฟล์และเอกสารมองเห็นได้โดยเจ้าของบัญชีและผู้ดูแลระบบที่กำหนดเท่านั้น</footer>
 	<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 	<script>
-		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
-		const apiBase=`http://${apiHost}:8765`;
+		const apiBase="";
 		const MAX_FILE_SIZE=1024*1024;
 		const toast=document.querySelector("#toast");
 		let profile={fullName:"",email:"",nickname:"",phone:"",avatar:"",documents:[]};

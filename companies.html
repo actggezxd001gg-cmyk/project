@@ -103,8 +103,7 @@
 		let activeCategory="all",activeMode="all";
 		const categoryRoot=document.querySelector("#categories"),jobRoot=document.querySelector("#job-list"),dialog=document.querySelector("#job-dialog"),dialogContent=document.querySelector("#dialog-content");
 		const TRACKER_KEY="nextstep_job_tracker_v1";
-		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
-		const apiBase=`http://${apiHost}:8765`;
+		const apiBase="";
 		function readTracker(){
 			try{
 				const value=JSON.parse(localStorage.getItem(TRACKER_KEY)||"{}");

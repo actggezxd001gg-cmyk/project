@@ -491,8 +491,7 @@
 		const typeNames={fulltime:"งานประจำ",parttime:"พาร์ทไทม์",contract:"สัญญาจ้าง/รายวัน"};
 		const educationNames={middle:"ม.ต้นหรือต่ำกว่า",high:"ม.ปลาย / ปวช.",diploma:"ปวส. / อนุปริญญา",bachelor:"ปริญญาตรี",graduate:"ปริญญาโทขึ้นไป"};
 		const TRACKER_KEY="nextstep_job_tracker_v1";
-		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
-		const apiBase=`http://${apiHost}:8765`;
+		const apiBase="";
 		const selectedCategories=new Set();
 		const categoryGrid=document.querySelector("#category-grid");
 		const jobList=document.querySelector("#job-list");

@@ -86,8 +86,7 @@
 	<footer>ข้อมูลผู้สมัครและเอกสารในหน้านี้สำหรับผู้ดูแลระบบเท่านั้น</footer>
 	<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 	<script>
-		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
-		const apiBase=`http://${apiHost}:8765`;
+		const apiBase="";
 		const statusLabels={interested:"สนใจงาน",submitted:"ส่งใบสมัครแล้ว",received:"รับเรื่องแล้ว",forwarded:"ส่งต่อบริษัทแล้ว",contacted:"ติดต่อแล้ว",interview:"นัดสัมภาษณ์",rejected:"ไม่ผ่าน",hired:"ได้รับคัดเลือก"};
 		const contactStatusLabels={new:"ใหม่",reviewing:"กำลังติดตาม",replied:"ตอบกลับแล้ว",closed:"ปิดเรื่อง"};
 		let toastTimer;
