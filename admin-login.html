@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="เข้าสู่ระบบผู้ดูแล NEXTSTEP">
+	<title>เข้าสู่ระบบผู้ดูแล | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}
+		body{min-height:100vh;margin:0;display:grid;grid-template-rows:auto 1fr auto;background:var(--paper);color:var(--ink);font-family:var(--font)}
+		.topbar{min-height:68px;background:var(--deep);color:#fff}
+		.topbar-inner{width:min(1160px,calc(100% - 40px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}
+		.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue);font-size:15px}
+		.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}
+		.topbar a.home{color:#d2dae1;text-decoration:none;font-size:12px}
+		main{width:min(440px,calc(100% - 32px));margin:auto;padding:40px 0}
+		.card{padding:30px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 12px 35px #17232e0c}
+		.eyebrow{color:var(--blue);font:700 10px Manrope,sans-serif;letter-spacing:2px}
+		h1{margin:8px 0 4px;font-size:26px}
+		.intro{margin:0 0 23px;color:var(--muted);font-size:12px;line-height:1.8}
+		.fields{display:grid;gap:14px}
+		.field{display:grid;gap:5px}
+		.field label{font-size:11px;font-weight:500}
+		.field input{width:100%;height:42px;padding:0 11px;border:1px solid #dce2e7;border-radius:5px;background:#fff;color:var(--ink);outline:0;font:inherit;font-size:12px}
+		.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2878e51a}
+		.submit{width:100%;margin-top:19px;padding:11px;border:0;border-radius:5px;background:var(--blue);color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+		.submit:hover{background:#1767d3}
+		.submit:disabled{opacity:.6;cursor:wait}
+		.status{min-height:1.5em;margin:12px 0 0;color:#287448;font-size:11px;line-height:1.7}
+		.status.error{color:#b42318}
+		.reset-link{display:block;width:fit-content;margin:11px auto 0;color:#687887;text-decoration:none;font-size:11px}
+		.reset-link:hover{color:var(--blue)}
+		footer{padding:17px 20px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:10px}
+		@media(max-width:520px){.topbar-inner{width:calc(100% - 28px);min-height:60px}.card{padding:23px 19px}}
+		body{background:radial-gradient(ellipse at 80% 0%,#e5efff 0,transparent 34%),linear-gradient(145deg,#f5f7f9,#edf2f7)}
+		.topbar{background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:72px}
+		.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.topbar a.home{padding:8px 11px;border:1px solid #ffffff30;border-radius:8px;transition:background .16s}
+		.topbar a.home:hover{background:#ffffff12;color:#fff}
+		main{width:min(460px,calc(100% - 32px));padding:46px 0}
+		.card{position:relative;overflow:hidden;padding:34px;border-color:#e7edf2;border-radius:17px;box-shadow:0 18px 48px #172a3d12}
+		.card:before{position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#2878e5,#52b788);content:""}
+		.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:9px}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:#52b788}
+		h1{margin-top:11px;font-size:28px;letter-spacing:-.3px}
+		.intro{font-size:12px}
+		.fields{gap:15px}.field{gap:6px}.field label{font-size:11px}
+		.field input{height:44px;border-color:#e0e6ec;border-radius:8px}
+		.field input:focus{border-color:var(--blue);outline:0}
+		.submit{min-height:43px;border-radius:8px;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 5px 13px #2878e52b;transition:transform .16s,box-shadow .16s}
+		.submit:hover{background:linear-gradient(135deg,#347fe3,#1762c1);box-shadow:0 8px 17px #2878e540;transform:translateY(-1px)}
+		.status{padding:3px 1px}.status.error{padding:8px 10px;border-radius:8px;background:#fff4f3}
+		footer{border-color:#e3eaf0}
+		button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:520px){.topbar-inner{min-height:60px}.card{padding:28px 21px;border-radius:14px}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXTSTEP<small>ADMIN CONSOLE</small></span></a>
+			<a class="home" href="past5.html">เข้าสู่ระบบผู้ใช้งาน</a>
+		</div>
+	</header>
+	<main>
+		<section class="card" aria-labelledby="page-title">
+			<div class="eyebrow">ADMIN ACCESS</div>
+			<h1 id="page-title">เข้าสู่ระบบผู้ดูแล</h1>
+			<p class="intro">สำหรับผู้ดูแลระบบเท่านั้น บัญชีผู้ใช้งานทั่วไปไม่สามารถเข้าสู่ระบบผ่านหน้านี้ได้</p>
+			<form id="admin-login">
+				<div class="fields">
+					<div class="field"><label for="admin-email">อีเมลผู้ดูแล</label><input id="admin-email" name="email" type="email" maxlength="254" autocomplete="username" required></div>
+					<div class="field"><label for="admin-password">รหัสผ่าน</label><input id="admin-password" name="password" type="password" maxlength="128" autocomplete="current-password" required></div>
+				</div>
+				<button class="submit" type="submit">เข้าสู่ระบบผู้ดูแล</button>
+				<p class="status" role="status" aria-live="polite"></p>
+				<a class="reset-link" href="reset-password.html">ลืมรหัสผ่าน?</a>
+			</form>
+		</section>
+	</main>
+	<footer>NEXTSTEP · ระบบผู้ดูแล</footer>
+	<script>
+		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
+		const apiBase=`http://${apiHost}:8765`;
+		function getLandingPage(session){
+			return new URL(session.isAdmin?"profile.html":"my-profile.html",location.href).href;
+		}
+		async function checkSession(){
+			const response=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+			const session=await response.json();
+			if(response.ok&&session.authenticated)location.replace(getLandingPage(session));
+		}
+		const form=document.querySelector("#admin-login");
+		form.addEventListener("submit",async event=>{
+			event.preventDefault();
+			const button=form.querySelector(".submit");
+			const status=form.querySelector(".status");
+			button.disabled=true;
+			status.classList.remove("error");
+			status.textContent="กำลังตรวจสอบ...";
+			try{
+				const response=await fetch(`${apiBase}/api/auth/login`,{
+					method:"POST",
+					credentials:"include",
+					headers:{"Content-Type":"application/json"},
+					body:JSON.stringify({...Object.fromEntries(new FormData(form).entries()),accountType:"admin"})
+				});
+				const result=await response.json();
+				if(!response.ok){
+					status.classList.add("error");
+					status.textContent=result.error||"ดำเนินการไม่สำเร็จ";
+					return;
+				}
+				location.assign(getLandingPage(result));
+			}catch(error){
+				status.classList.add("error");
+				status.textContent=`เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ: ${error.message}`;
+			}finally{
+				button.disabled=false;
+			}
+		});
+		checkSession().catch(error=>{
+			const status=form.querySelector(".status");
+			status.classList.add("error");
+			status.textContent=`ตรวจสอบสถานะ Login ไม่สำเร็จ: ${error.message}`;
+		});
+	</script>
+</body>
+</html>

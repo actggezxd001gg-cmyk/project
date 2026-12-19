@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="จัดการข้อมูลโปรไฟล์ เอกสารสมัครงาน และติดตามงานที่สนใจ">
+	<title>โปรไฟล์ของฉัน | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font)}body.auth-pending main,body.auth-pending footer{visibility:hidden}button,input{font:inherit}button{cursor:pointer}
+		.topbar{min-height:68px;background:var(--deep);color:#fff}.topbar-inner{width:min(1120px,calc(100% - 40px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue)}.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}.nav{display:flex;align-items:center;gap:13px}.nav a,.nav span{color:#d2dae1;text-decoration:none;font-size:11px}.nav button{padding:7px 10px;border:1px solid #53606d;border-radius:5px;background:transparent;color:#fff;font-size:10px}
+		main{width:min(1120px,calc(100% - 40px));margin:auto;padding:35px 0 52px}.heading{margin-bottom:18px}.eyebrow{color:var(--blue);font:700 10px Manrope,sans-serif;letter-spacing:1.8px}h1{margin:5px 0;font-size:clamp(23px,3vw,30px)}.heading p{margin:0;color:var(--muted);font-size:11px}
+		.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:15px;align-items:start}.panel{padding:19px;border:1px solid var(--line);border-radius:8px;background:#fff}.panel h2{margin:0;font-size:15px}.subheading{margin:3px 0 16px;color:var(--muted);font-size:10px}.avatar-row{display:flex;align-items:center;gap:12px;margin-bottom:16px}.avatar{display:grid;place-items:center;width:64px;height:64px;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:#eaf3ff;color:var(--blue);font-size:20px}.avatar img{width:100%;height:100%;object-fit:cover}.avatar-copy strong{font-size:11px}.avatar-copy p{margin:3px 0 7px;color:var(--muted);font-size:9px}.file-button{display:inline-block;padding:6px 9px;border:1px solid #dce2e7;border-radius:4px;background:white;color:#42505d;font-size:9px;cursor:pointer}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+		.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;margin-bottom:5px;font-size:10px;font-weight:600}.field input{width:100%;height:36px;padding:0 9px;border:1px solid #dce2e7;border-radius:4px;font-size:10px}.field input:focus{border-color:var(--blue);outline:2px solid #2878e51a}.field input[readonly]{background:#f7f9fa;color:var(--muted)}.save-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.primary{padding:8px 12px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-size:10px;font-weight:600}.save-note{color:var(--muted);font-size:9px}
+		.documents{margin-top:16px;padding-top:14px;border-top:1px solid #edf0f2}.documents-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.documents-head h3{margin:0;font-size:11px}.documents-head p{margin:3px 0 0;color:var(--muted);font-size:9px}.document-list,.job-list{display:grid;gap:7px;margin-top:10px}.document-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid #edf0f2;border-radius:5px}.document-name{min-width:0;overflow:hidden;font-size:9px;text-overflow:ellipsis;white-space:nowrap}.document-actions{display:flex;flex:none;gap:8px;align-items:center}.document-actions button{padding:3px 6px;border:0;border-radius:3px;background:#eef5ff;color:#1768cf;font-size:9px}.document-actions .remove{background:#fff0f0;color:#a84848}.empty{padding:22px 12px;border:1px dashed #cbd4dc;border-radius:5px;color:var(--muted);text-align:center;font-size:10px}
+		.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{padding:10px;border:1px solid #e8edf1;border-radius:5px;background:#f9fbfc}.stat span{display:block;color:var(--muted);font-size:9px}.stat strong{font:700 20px Manrope,sans-serif}.tabs{display:flex;border-bottom:1px solid var(--line)}.tab{padding:8px 10px;border:0;background:transparent;color:var(--muted);font-size:10px}.tab[aria-selected=true]{border-bottom:2px solid var(--blue);color:var(--blue);font-weight:600}.job-card{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:5px}.job-card h3{margin:2px 0;font-size:11px}.job-card p{margin:0;color:var(--muted);font-size:9px}.job-card select,.remove-job{margin-top:5px;padding:4px 6px;border:1px solid #dce2e7;border-radius:4px;background:#fff;font-size:9px}.toast{position:fixed;right:18px;bottom:18px;z-index:3;padding:10px 14px;border-radius:5px;background:#15212c;color:#fff;font-size:11px}.toast.error{background:#8c3434}footer{padding:16px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:9px}
+		@media(max-width:760px){.layout{grid-template-columns:1fr}}@media(max-width:560px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{padding:9px 0;flex-wrap:wrap}.nav{width:100%;justify-content:flex-end;gap:10px}.panel{padding:15px}.fields{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:8px}.stat strong{font-size:18px}}
+		body{background:radial-gradient(ellipse at 86% 5%,#e6effc 0,transparent 28%),#f5f7f9}
+		.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:72px}.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.nav{gap:6px}.nav a{padding:8px 9px;border-radius:8px;transition:background .18s,color .18s}.nav a:hover{background:#ffffff12;color:#fff}
+		main{width:min(1160px,calc(100% - 48px));padding:35px 0 58px}
+		.heading{margin-bottom:20px;padding:23px 26px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(120deg,#142b43,#1f4569);box-shadow:0 14px 32px #152b4318;color:#fff}
+		.eyebrow{color:#a8c9ff}.heading p{color:#c4d2e0;font-size:12px}
+		.layout{gap:17px}
+		.panel{padding:21px;border-color:#e7edf2;border-radius:14px;box-shadow:0 7px 22px #172a3d08}
+		.panel h2{font-size:16px}.subheading{margin-bottom:18px;font-size:10px}
+		.avatar{width:70px;height:70px;border-color:#dfe9f3;background:linear-gradient(145deg,#eff6ff,#e2efff);box-shadow:0 4px 12px #2878e51a}
+		.file-button,.primary,.document-actions button,.job-card select,.remove-job{border-radius:7px;transition:background .16s,border-color .16s,box-shadow .16s}
+		.file-button:hover{border-color:#b6d2f5;background:#f4f8ff}
+		.field input{height:40px;border-color:#e0e6ec;border-radius:8px}
+		.field input:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #2878e51a}
+		.primary{min-height:36px;padding:8px 14px;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 4px 10px #2878e526}
+		.primary:hover{box-shadow:0 6px 14px #2878e533}
+		.documents{border-color:#e9eef2}
+		.document-row,.job-card{padding:10px;border-color:#e8edf2;border-radius:9px;background:#fbfcfd}
+		.document-actions button{padding:5px 8px}
+		.document-actions .remove{background:#fff3f2}
+		.empty{border-color:#dbe4eb;border-radius:9px;background:#fafbfd}
+		.stat{padding:12px;border-color:#e7edf2;border-radius:9px;background:linear-gradient(145deg,#fff,#f8fafc)}
+		.stat strong{font-size:22px}
+		.tabs{gap:4px;padding:4px;border:1px solid #e8edf2;border-radius:9px;background:#f4f7f9}
+		.tab{border-radius:6px}
+		.tab[aria-selected=true]{border-bottom:0;background:#fff;box-shadow:0 2px 6px #17232e12}
+		.job-card{transition:border-color .18s,box-shadow .18s}.job-card:hover{border-color:#c5d9ef;box-shadow:0 4px 12px #172a3d09}
+		.job-card h3{font-size:12px}.job-card p{font-size:10px}
+		button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:560px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{min-height:60px}.heading{padding:19px;border-radius:13px}.panel{padding:15px;border-radius:12px}.nav a{padding:6px}.stats{gap:6px}.stat{padding:9px}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body class="auth-pending">
+	<header class="topbar"><div class="topbar-inner">
+		<a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXTSTEP<small>FIND WORK THAT MOVES YOU</small></span></a>
+		<nav class="nav" aria-label="เมนูหลัก"><span id="account-name"></span><a href="index.html">ค้นหางาน</a><a href="profile.html" id="admin-link" hidden>โปรไฟล์ผู้สมัคร</a><a href="DBTL.html" id="admin-jobs-link" hidden>จัดการบริษัท/ใบสมัคร</a><button id="logout" type="button">ออกจากระบบ</button></nav>
+	</div></header>
+	<main>
+		<div class="heading"><div class="eyebrow">MY NEXTSTEP</div><h1>โปรไฟล์และงานของฉัน</h1><p>ข้อมูลที่บันทึกจะถูกส่งไปยังระบบและผู้ดูแลที่กำหนด</p></div>
+		<div class="layout">
+			<section class="panel" aria-labelledby="profile-title">
+				<h2 id="profile-title">ข้อมูลส่วนตัว</h2><p class="subheading">ข้อมูลและเอกสารจะถูกจัดเก็บในระบบเพื่อให้แอดมินตรวจสอบ</p>
+				<div class="avatar-row"><div class="avatar" id="avatar-preview" aria-label="รูปโปรไฟล์">👤</div><div class="avatar-copy"><strong>รูปโปรไฟล์</strong><p>JPG, PNG หรือ WEBP ขนาดไม่เกิน 1 MB</p><label class="file-button" for="avatar-input">เลือกรูปภาพ</label><input id="avatar-input" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+				<form id="profile-form"><div class="fields">
+					<div class="field"><label for="full-name">ชื่อ-นามสกุล</label><input id="full-name" name="fullName" maxlength="120" autocomplete="name" required></div>
+					<div class="field"><label for="nickname">ชื่อเล่น</label><input id="nickname" name="nickname" maxlength="60"></div>
+					<div class="field"><label for="phone">เบอร์โทรศัพท์</label><input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+					<div class="field"><label for="email">อีเมลบัญชี</label><input id="email" name="email" type="email" readonly></div>
+				</div><div class="save-row"><button class="primary" type="submit">บันทึกข้อมูล</button><span class="save-note">อีเมลใช้ยืนยันบัญชี</span></div></form>
+				<section class="documents" aria-labelledby="documents-title"><div class="documents-head"><div><h3 id="documents-title">เอกสารสมัครงาน</h3><p>PDF, DOC, DOCX, JPG หรือ PNG (ไฟล์ละไม่เกิน 1 MB)</p></div><label class="file-button" for="document-input">＋ เพิ่มเอกสาร</label><input id="document-input" class="visually-hidden" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"></div><div class="document-list" id="document-list"></div></section>
+			</section>
+			<section class="panel" aria-labelledby="dashboard-title">
+				<h2 id="dashboard-title">แดชบอร์ดงาน</h2><p class="subheading">งานที่สมัครและงานที่บันทึกไว้บนอุปกรณ์นี้</p>
+				<div class="stats"><div class="stat"><span>ส่งใบสมัคร</span><strong id="application-count">0</strong></div><div class="stat"><span>งานที่สนใจ</span><strong id="interest-count">0</strong></div><div class="stat"><span>เอกสาร</span><strong id="document-count">0</strong></div></div>
+				<div class="tabs" role="tablist"><button class="tab" type="button" aria-selected="true" data-tab="applications">งานที่สมัคร</button><button class="tab" type="button" aria-selected="false" data-tab="interests">งานที่สนใจ</button></div><div id="job-list" class="job-list" role="tabpanel"></div>
+			</section>
+		</div>
+	</main>
+	<footer>ข้อมูลโปรไฟล์และเอกสารมองเห็นได้โดยเจ้าของบัญชีและผู้ดูแลระบบที่กำหนดเท่านั้น</footer>
+	<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+	<script>
+		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
+		const apiBase=`http://${apiHost}:8765`;
+		const MAX_FILE_SIZE=1024*1024;
+		const toast=document.querySelector("#toast");
+		let profile={fullName:"",email:"",nickname:"",phone:"",avatar:"",documents:[]};
+		let tracker={applications:[],interests:[]};
+		let jobRecords=[];
+		let activeTab="applications";
+		let toastTimer;
+		function notify(message,isError=false){
+			toast.textContent=message;
+			toast.classList.toggle("error",isError);
+			toast.hidden=false;
+			clearTimeout(toastTimer);
+			toastTimer=setTimeout(()=>{toast.hidden=true},3500);
+		}
+		async function api(path,options={}){
+			const response=await fetch(`${apiBase}${path}`,{credentials:"include",...options});
+			const data=await response.json();
+			if(!response.ok){const error=new Error(data.error||"ดำเนินการไม่สำเร็จ");error.status=response.status;throw error;}
+			return data;
+		}
+		function setProfile(result){
+			const documents=Array.isArray(result.documents)?result.documents:result.documents&&result.documents.id?[result.documents]:[];
+			profile={...result.profile,documents};
+		}
+		function renderAvatar(){
+			const root=document.querySelector("#avatar-preview");
+			root.replaceChildren();
+			if(profile.avatar){const image=document.createElement("img");image.src=profile.avatar;image.alt="รูปโปรไฟล์";root.append(image);}
+			else root.textContent="👤";
+		}
+		async function downloadDocument(path,name){
+			const file=await api(path);
+			const blob=await fetch(file.data).then(response=>response.blob());
+			const url=URL.createObjectURL(blob);
+			const link=document.createElement("a");
+			link.href=url;link.download=file.name||name;link.click();
+			setTimeout(()=>URL.revokeObjectURL(url),1000);
+		}
+		function renderDocuments(){
+			const root=document.querySelector("#document-list");
+			root.replaceChildren();
+			document.querySelector("#document-count").textContent=String(profile.documents.length);
+			if(!profile.documents.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="ยังไม่มีเอกสารที่อัปโหลด";root.append(empty);return;}
+			for(const documentInfo of profile.documents){
+				const row=document.createElement("div");row.className="document-row";
+				const name=document.createElement("span");name.className="document-name";name.textContent=`${documentInfo.name} · ${Math.max(1,Math.round(documentInfo.size/1024))} KB`;
+				const actions=document.createElement("div");actions.className="document-actions";
+				const download=document.createElement("button");download.type="button";download.textContent="ดาวน์โหลด";
+				download.addEventListener("click",async()=>{try{await downloadDocument(`/api/profile/documents/${documentInfo.id}`,documentInfo.name);}catch(error){notify(error.message,true);}});
+				const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="ลบ";
+				remove.addEventListener("click",async()=>{try{await api(`/api/profile/documents/${documentInfo.id}`,{method:"DELETE"});setProfile(await api("/api/profile"));renderDocuments();notify("ลบเอกสารแล้ว");}catch(error){notify(error.message,true);}});
+				actions.append(download,remove);row.append(name,actions);root.append(row);
+			}
+		}
+		function renderJobs(){
+			const list=document.querySelector("#job-list");
+			const records=tracker[activeTab]||[];
+			document.querySelector("#application-count").textContent=String(tracker.applications.length);
+			document.querySelector("#interest-count").textContent=String(tracker.interests.length);
+			document.querySelectorAll("[data-tab]").forEach(button=>button.setAttribute("aria-selected",String(button.dataset.tab===activeTab)));
+			list.replaceChildren();
+			if(!records.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=activeTab==="applications"?"ยังไม่มีรายการสมัครงาน":"ยังไม่มีงานที่สนใจ";list.append(empty);return;}
+			for(const record of records){
+				const card=document.createElement("article");card.className="job-card";
+				const info=document.createElement("div");const company=document.createElement("p");company.textContent=record.company||"";
+				const title=document.createElement("h3");title.textContent=record.title||"ตำแหน่งงาน";
+				const location=document.createElement("p");location.textContent=record.location||"";
+				info.append(company,title,location);
+				const actions=document.createElement("div");
+				if(activeTab==="applications"){
+					const statusLabels={draft:"รอแนบเอกสารและยืนยัน",submitted:"ส่งใบสมัครแล้ว",received:"รับเรื่องแล้ว",forwarded:"ส่งต่อบริษัทแล้ว",contacted:"ติดต่อแล้ว",interview:"นัดสัมภาษณ์",rejected:"ไม่ผ่าน",hired:"ได้รับคัดเลือก"};
+					const status=document.createElement("p");status.textContent=`สถานะ: ${statusLabels[record.status]||record.status}`;actions.append(status);
+					if(record.status==="draft"){
+						const requirements=document.createElement("div");requirements.className="document-list";
+						for(const requirement of record.requirements||[]){
+							const field=document.createElement("label");field.className="field";field.textContent=requirement;
+							const select=document.createElement("select");select.dataset.requirement=requirement;select.setAttribute("aria-label",`เลือก ${requirement}`);
+							const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent=profile.documents.length?"เลือกเอกสารจากโปรไฟล์":"ยังไม่มีเอกสาร กรุณาอัปโหลดก่อน";select.append(placeholder);
+							for(const documentInfo of profile.documents){const option=document.createElement("option");option.value=String(documentInfo.id);option.textContent=documentInfo.name;select.append(option);}
+							field.append(select);requirements.append(field);
+						}
+						const submit=document.createElement("button");submit.className="primary";submit.type="button";submit.textContent="ยืนยันส่งใบสมัคร";
+						submit.addEventListener("click",async()=>{
+							submit.disabled=true;
+							try{
+								const documents=Array.from(requirements.querySelectorAll("select")).map(select=>({requirement:select.dataset.requirement,documentId:select.value}));
+								if(documents.some(item=>!item.documentId))throw new Error("กรุณาเลือกเอกสารให้ครบทุกข้อกำหนด");
+								await api(`/api/job-records/${record.id}/submit`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({documents})});
+								jobRecords=await api("/api/job-records");tracker=makeTracker(jobRecords);renderJobs();notify("ยืนยันส่งใบสมัครแล้ว");
+							}catch(error){notify(error.message,true);}
+							finally{submit.disabled=false;}
+						});
+						actions.append(requirements,submit);
+					}
+				}
+				if(record.status==="draft"||record.status==="interested"){
+					const remove=document.createElement("button");remove.className="remove-job";remove.type="button";remove.textContent="นำออก";
+					remove.addEventListener("click",async()=>{try{await api(`/api/job-records/${record.id}`,{method:"DELETE"});jobRecords=await api("/api/job-records");tracker=makeTracker(jobRecords);renderJobs();}catch(error){notify(error.message,true);}});
+					actions.append(remove);
+				}
+				card.append(info,actions);list.append(card);
+			}
+		}
+		function makeTracker(records){
+			return{
+				applications:records.filter(record=>record.recordType==="application").map(record=>({...record,key:`${record.source}:${record.jobId}`,id:record.jobId})),
+				interests:records.filter(record=>record.recordType==="interest").map(record=>({...record,key:`${record.source}:${record.jobId}`,id:record.jobId}))
+			};
+		}
+		document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>{activeTab=button.dataset.tab;renderJobs();}));
+		document.querySelector("#profile-form").addEventListener("submit",async event=>{
+			event.preventDefault();
+			const form=new FormData(event.currentTarget);
+			try{
+				const result=await api("/api/profile",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:String(form.get("fullName")).trim(),nickname:String(form.get("nickname")).trim(),phone:String(form.get("phone")).trim(),avatar:profile.avatar})});
+				setProfile(result);
+				document.querySelector("#full-name").value=profile.fullName;
+				notify("บันทึกโปรไฟล์แล้ว");
+			}catch(error){notify(error.message,true);}
+		});
+		document.querySelector("#avatar-input").addEventListener("change",event=>{
+			const file=event.target.files[0];if(!file)return;
+			if(!["image/jpeg","image/png","image/webp"].includes(file.type)){notify("กรุณาเลือกรูป JPG, PNG หรือ WEBP",true);event.target.value="";return;}
+			if(file.size>MAX_FILE_SIZE){notify("รูปโปรไฟล์ต้องมีขนาดไม่เกิน 1 MB",true);event.target.value="";return;}
+			const reader=new FileReader();
+			reader.addEventListener("load",async()=>{
+				try{
+					const form=document.querySelector("#profile-form");
+					const fields=new FormData(form);
+					const result=await api("/api/profile",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:String(fields.get("fullName")).trim(),nickname:String(fields.get("nickname")).trim(),phone:String(fields.get("phone")).trim(),avatar:String(reader.result)})});
+					setProfile(result);renderAvatar();notify("อัปเดตรูปโปรไฟล์แล้ว");
+				}catch(error){notify(error.message,true);}
+				event.target.value="";
+			});
+			reader.addEventListener("error",()=>notify("อ่านรูปภาพไม่สำเร็จ",true));
+			reader.readAsDataURL(file);
+		});
+		document.querySelector("#document-input").addEventListener("change",event=>{
+			const file=event.target.files[0];if(!file)return;
+			if(file.size>MAX_FILE_SIZE){notify("เอกสารแต่ละไฟล์ต้องมีขนาดไม่เกิน 1 MB",true);event.target.value="";return;}
+			const reader=new FileReader();
+			reader.addEventListener("load",async()=>{
+				try{
+					await api("/api/profile/documents",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:file.name,type:file.type,data:String(reader.result)})});
+					const result=await api("/api/profile");setProfile(result);renderDocuments();notify("เพิ่มเอกสารแล้ว");
+				}catch(error){notify(error.message,true);}
+				event.target.value="";
+			});
+			reader.addEventListener("error",()=>notify("อ่านเอกสารไม่สำเร็จ",true));
+			reader.readAsDataURL(file);
+		});
+		document.querySelector("#logout").addEventListener("click",async()=>{
+			try{await api("/api/auth/logout",{method:"POST"});}catch(error){console.error("ออกจากระบบไม่สำเร็จ",error);}
+			location.assign("past5.html");
+		});
+		async function initialize(){
+			const session=await api("/api/auth/session");
+			if(!session.authenticated){location.replace("past5.html");return;}
+			document.querySelector("#account-name").textContent=session.name;
+			document.querySelector("#admin-link").hidden=!session.isAdmin;
+			document.querySelector("#admin-jobs-link").hidden=!session.isAdmin;
+			const result=await api("/api/profile");
+			setProfile(result);
+			document.querySelector("#full-name").value=profile.fullName;
+			document.querySelector("#nickname").value=profile.nickname;
+			document.querySelector("#phone").value=profile.phone;
+			document.querySelector("#email").value=profile.email;
+			jobRecords=await api("/api/job-records");tracker=makeTracker(jobRecords);renderAvatar();renderDocuments();renderJobs();
+			document.body.classList.remove("auth-pending");
+		}
+		initialize().catch(error=>{if(error.status===401){location.replace("past5.html");return;}console.error("โหลดข้อมูลโปรไฟล์ไม่สำเร็จ",error);notify(`โหลดข้อมูลไม่สำเร็จ: ${error.message}`,true);document.body.classList.remove("auth-pending");});
+	</script>
+</body>
+</html>

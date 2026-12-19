@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="สรุปจำนวนและสัดส่วนรายการสนใจงานและใบสมัคร แยกตามวัน เดือน และปี">
+	<title>สรุปผลตามช่วงเวลา | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--green:#52b788;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}
+		body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font)}
+		body.auth-pending main,body.auth-pending footer{visibility:hidden}
+		.topbar{min-height:68px;background:var(--deep);color:#fff}
+		.topbar-inner{width:min(1160px,calc(100% - 40px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+		.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}
+		.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue)}
+		.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}
+		.nav{display:flex;align-items:center;gap:12px}
+		.nav a,.nav span{color:#d2dae1;text-decoration:none;font-size:11px}
+		.nav button{padding:7px 10px;border:1px solid #53606d;border-radius:5px;background:transparent;color:#fff;font:inherit;font-size:10px;cursor:pointer}
+		main{width:min(1160px,calc(100% - 40px));margin:auto;padding:34px 0 50px}
+		.heading{margin-bottom:20px}
+		.eyebrow{color:var(--blue);font:700 10px Manrope,sans-serif;letter-spacing:1.8px}
+		h1{margin:5px 0;font-size:clamp(23px,3vw,30px)}
+		.heading p,.panel-head p{margin:0;color:var(--muted);font-size:11px}
+		.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+		.period-tabs{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:6px;background:#fff}
+		.period-tabs button,.refresh{padding:7px 12px;border:0;border-radius:4px;background:transparent;color:#596570;font:inherit;font-size:11px;cursor:pointer}
+		.period-tabs button[aria-pressed="true"],.refresh{background:var(--blue);color:#fff}
+		.refresh:disabled{opacity:.55;cursor:wait}
+		.status{min-height:1.5em;margin:0 0 12px;color:#287448;font-size:10px}
+		.status.error{color:#b42318}
+		.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+		.metric,.panel{padding:17px;border:1px solid var(--line);border-radius:8px;background:#fff}
+		.metric span{display:block;color:var(--muted);font-size:10px}
+		.metric strong{display:block;margin-top:3px;font:700 25px Manrope,var(--font)}
+		.metric small{color:var(--muted);font-size:10px}
+		.charts{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.5fr);gap:14px;align-items:stretch}
+		.panel{min-width:0}
+		.panel-head{margin-bottom:14px}
+		.panel h2{margin:0;font-size:14px}
+		.panel-head p{margin-top:3px;font-size:10px}
+		.pie-layout{display:grid;justify-items:center;gap:16px}
+		.pie-chart{position:relative;display:grid;place-items:center;width:min(190px,55vw);aspect-ratio:1;border-radius:50%;background:#e8edf1}
+		.pie-center{display:grid;place-content:center;width:58%;height:58%;border-radius:50%;background:#fff;text-align:center}
+		.pie-center span{color:var(--muted);font-size:10px}
+		.pie-center strong{font:700 21px Manrope,var(--font)}
+		.legend{display:grid;width:100%;gap:8px;margin:0;padding:0;list-style:none}
+		.legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:10px}
+		.legend-dot{width:10px;height:10px;border-radius:50%}
+		.legend-dot.interest{background:var(--blue)}
+		.legend-dot.application{background:var(--green)}
+		.legend strong{font:600 10px Manrope,var(--font);white-space:nowrap}
+		.bar-chart{display:grid;gap:12px}
+		.bar-row{display:grid;grid-template-columns:minmax(75px,105px) minmax(0,1fr) 42px 42px;align-items:center;gap:8px}
+		.bar-label{overflow:hidden;color:#4f5b66;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+		.bar-track{display:flex;height:12px;overflow:hidden;border-radius:7px;background:#edf0f2}
+		.bar-segment{height:100%;min-width:0}
+		.bar-segment.interest{background:var(--blue)}
+		.bar-segment.application{background:var(--green)}
+		.bar-value{text-align:right;font:600 10px Manrope,var(--font)}
+		.chart-key{display:flex;flex-wrap:wrap;gap:14px;margin-top:15px;color:var(--muted);font-size:10px}
+		.chart-key span{display:flex;align-items:center;gap:6px}
+		.chart-key i{width:9px;height:9px;border-radius:2px}
+		.empty{padding:20px;border:1px dashed #cbd4dc;border-radius:5px;color:var(--muted);text-align:center;font-size:10px}
+		footer{padding:16px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:9px}
+		@media(max-width:720px){.charts{grid-template-columns:1fr}.pie-chart{width:min(170px,48vw)}}
+		@media(max-width:520px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{padding:9px 0;flex-wrap:wrap}.nav{width:100%;justify-content:flex-end;gap:8px}.nav a{font-size:10px}.nav span{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.toolbar{align-items:flex-start;flex-direction:column}.period-tabs{width:100%}.period-tabs button{flex:1;padding:7px 5px}.metrics{gap:6px}.metric{padding:11px}.metric strong{font-size:20px}.metric small{font-size:9px}.panel{padding:13px}.bar-row{grid-template-columns:minmax(62px,78px) minmax(0,1fr) 30px 30px;gap:5px}.bar-label,.bar-value{font-size:9px}}
+		body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#e7efff 0,transparent 34%),var(--paper)}
+		.topbar{background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:74px}
+		.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.nav a{padding:8px 10px;border-radius:7px;transition:background .18s,color .18s}
+		.nav a:hover{background:#ffffff12;color:#fff}
+		.nav button{border-radius:8px;transition:background .18s,border-color .18s}
+		.nav button:hover{border-color:#aab5bf;background:#ffffff12}
+		main{width:min(1180px,calc(100% - 48px));padding:36px 0 58px}
+		.heading{position:relative;overflow:hidden;margin-bottom:22px;padding:27px 30px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(120deg,#142b43 0%,#1b3857 60%,#234b70 100%);box-shadow:0 16px 36px #152b431c;color:#fff}
+		.heading:after{position:absolute;top:-115px;right:-35px;width:310px;height:310px;border:1px solid #ffffff13;border-radius:50%;background:radial-gradient(circle,#ffffff0d 0 34%,transparent 35%);content:""}
+		.heading>*{position:relative;z-index:1}
+		.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:7px;color:#a8c9ff;font-size:9px;letter-spacing:2px}
+		.eyebrow:before{width:7px;height:7px;border-radius:50%;background:#75d8ae;box-shadow:0 0 0 4px #75d8ae22;content:""}
+		h1{margin:2px 0 6px;font-size:clamp(25px,3.5vw,34px);letter-spacing:-.4px}
+		.heading p{color:#c4d2e0;font-size:12px}
+		.toolbar{margin:0 0 10px}
+		.period-tabs{gap:3px;padding:5px;border-color:#e8edf2;border-radius:11px;box-shadow:0 5px 16px #172a3d08}
+		.period-tabs button,.refresh{min-height:36px;padding:8px 15px;border-radius:8px;font-size:11px;font-weight:600;transition:background .18s,color .18s,box-shadow .18s,transform .18s}
+		.period-tabs button:hover:not([aria-pressed="true"]){background:#f1f5fa;color:#1b3857}
+		.period-tabs button[aria-pressed="true"],.refresh{background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 4px 11px #2878e533;color:#fff}
+		.refresh:hover:not(:disabled){box-shadow:0 6px 15px #2878e54a;transform:translateY(-1px)}
+		.status{display:flex;align-items:center;gap:8px;width:fit-content;min-height:29px;margin:0 0 14px;padding:5px 10px;border:1px solid #dcefe5;border-radius:999px;background:#f2fbf6;color:#287448;font-size:10px}
+		.status:before{width:7px;height:7px;border-radius:50%;background:#38a169;content:""}
+		.status.error{border-color:#f1d8d6;background:#fff6f5;color:#b42318}
+		.status.error:before{background:#d14343}
+		.metrics{gap:13px;margin-bottom:16px}
+		.metric{position:relative;min-height:132px;overflow:hidden;padding:18px 20px;border-color:#e8edf2;border-radius:15px;box-shadow:0 7px 22px #172a3d08;transition:transform .2s,box-shadow .2s}
+		.metric:hover{transform:translateY(-2px);box-shadow:0 12px 27px #172a3d12}
+		.metric:before{position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#2878e5,#72aaf4);content:""}
+		.metric:nth-child(2):before{background:linear-gradient(90deg,#2878e5,#73a9f2)}
+		.metric:nth-child(3):before{background:linear-gradient(90deg,#35a879,#80d2ad)}
+		.metric:after{position:absolute;right:-23px;bottom:-38px;width:115px;height:115px;border-radius:50%;background:#2878e508;content:""}
+		.metric:nth-child(3):after{background:#52b7880c}
+		.metric span{position:relative;z-index:1;color:#667482;font-size:11px;font-weight:500}
+		.metric strong{position:relative;z-index:1;margin:7px 0 3px;font-size:30px;letter-spacing:-.6px}
+		.metric small{position:relative;z-index:1;color:#84909a;font-size:10px}
+		.charts{grid-template-columns:minmax(275px,.82fr) minmax(0,1.5fr);gap:16px}
+		.panel{padding:20px;border-color:#e8edf2;border-radius:15px;box-shadow:0 7px 22px #172a3d08}
+		.panel-head{margin:-1px 0 18px;padding-bottom:13px;border-bottom:1px solid #edf1f4}
+		.panel h2{font-size:14px;letter-spacing:-.1px}
+		.panel-head p{margin-top:4px;color:#8995a0;font-size:10px}
+		.pie-layout{gap:17px}
+		.pie-chart{width:min(194px,55vw);box-shadow:0 8px 22px #1a2e4610;transition:transform .25s}
+		.pie-chart:hover{transform:scale(1.025)}
+		.pie-center{width:62%;height:62%;border:5px solid #fff;box-shadow:0 2px 10px #172a3d0c}
+		.pie-center span{font-size:10px}
+		.pie-center strong{margin-top:2px;font-size:24px}
+		.legend{gap:7px}
+		.legend li{min-height:39px;padding:7px 10px;border:1px solid #edf1f4;border-radius:9px;background:#fafbfd;font-size:10px}
+		.legend-dot{width:9px;height:9px;box-shadow:0 0 0 3px #2878e511}
+		.legend-dot.application{box-shadow:0 0 0 3px #52b7881b}
+		.legend strong{padding:4px 8px;border-radius:6px;background:#eef4fd;color:#285d9f;font-size:10px}
+		.legend li:nth-child(2) strong{background:#edf8f2;color:#287448}
+		.bar-chart{gap:10px}
+		.bar-row{grid-template-columns:minmax(78px,108px) minmax(0,1fr) 38px 38px;gap:7px;min-height:26px}
+		.bar-label{color:#65717d;font-size:10px}
+		.bar-track{height:13px;border:1px solid #edf0f3;background:#f3f5f7}
+		.bar-segment{transition:width .35s ease}
+		.bar-segment.interest{background:linear-gradient(90deg,#2878e5,#4e98f2)}
+		.bar-segment.application{background:linear-gradient(90deg,#38a979,#68c597)}
+		.bar-value{color:#46525e;font-size:10px}
+		.chart-key{gap:8px;margin-top:18px}
+		.chart-key span{padding:6px 9px;border:1px solid #edf1f4;border-radius:7px;background:#fafbfd;font-size:10px}
+		.chart-key i{width:8px;height:8px;border-radius:3px}
+		.empty{border-color:#dbe4eb;border-radius:10px;background:#fafbfd;color:#788592}
+		footer{border-color:#e6ebf0;color:#8a949e}
+		button:focus-visible,a:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:760px){.charts{grid-template-columns:1fr}.pie-chart{width:min(180px,48vw)}}
+		@media(max-width:520px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{min-height:60px}.heading{margin-bottom:16px;padding:22px 18px;border-radius:14px}.heading p{max-width:34ch;font-size:11px}.toolbar{gap:9px}.period-tabs{border-radius:10px}.period-tabs button{min-height:35px;font-size:10px}.metrics{gap:7px}.metric{min-height:112px;padding:14px 12px;border-radius:12px}.metric span{max-width:85%;font-size:10px}.metric strong{font-size:23px}.metric small{font-size:9px}.panel{padding:14px;border-radius:12px}.panel-head{margin-bottom:14px;padding-bottom:11px}.bar-row{grid-template-columns:minmax(62px,78px) minmax(0,1fr) 29px 29px;gap:5px}.bar-label,.bar-value{font-size:9px}.chart-key{gap:6px}.chart-key span{padding:5px 7px;font-size:9px}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body class="auth-pending">
+	<header class="topbar"><div class="topbar-inner">
+		<a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXTSTEP<small>ADMIN CONSOLE</small></span></a>
+		<nav class="nav" aria-label="เมนูผู้ดูแล"><span id="account-name"></span><a href="DBTL.html">จัดการบริษัท/ใบสมัคร</a><a href="profile.html">โปรไฟล์ผู้สมัคร</a><button id="logout" type="button">ออกจากระบบ</button></nav>
+	</div></header>
+	<main>
+		<div class="heading"><div class="eyebrow">RESULTS OVER TIME</div><h1>สรุปผลรายการสนใจและใบสมัคร</h1><p>ดูจำนวนรายการและสัดส่วนแยกตามวัน เดือน และปี</p></div>
+		<div class="toolbar">
+			<div class="period-tabs" role="group" aria-label="เลือกรอบเวลาสรุป">
+				<button type="button" data-period="day" aria-pressed="true">รายวัน</button>
+				<button type="button" data-period="month" aria-pressed="false">รายเดือน</button>
+				<button type="button" data-period="year" aria-pressed="false">รายปี</button>
+			</div>
+			<button class="refresh" id="refresh" type="button">รีเฟรชข้อมูล</button>
+		</div>
+		<p class="status" id="page-status" role="status" aria-live="polite">กำลังโหลดข้อมูล...</p>
+		<section class="metrics" aria-label="สรุปยอดในช่วงที่แสดง">
+			<div class="metric"><span>รายการทั้งหมด</span><strong id="total-count">0</strong><small id="range-label">14 วันล่าสุด</small></div>
+			<div class="metric"><span>สนใจงาน</span><strong id="interest-total">0</strong><small id="interest-share">0%</small></div>
+			<div class="metric"><span>ใบสมัครที่ส่งแล้ว</span><strong id="application-total">0</strong><small id="application-share">0%</small></div>
+		</section>
+		<div class="charts">
+			<section class="panel" aria-labelledby="pie-title">
+				<div class="panel-head"><h2 id="pie-title">สัดส่วนตามประเภทรายการ</h2><p id="pie-description">สัดส่วนรวมตามช่วงเวลาที่เลือก</p></div>
+				<div class="pie-layout">
+					<div class="pie-chart" id="record-pie" role="img" aria-label="กราฟวงกลมสัดส่วนรายการ">
+						<div class="pie-center"><span>ทั้งหมด</span><strong id="pie-total">0</strong></div>
+					</div>
+					<ul class="legend" aria-label="จำนวนและเปอร์เซ็นต์">
+						<li><span class="legend-dot interest" aria-hidden="true"></span><span>สนใจงาน</span><strong id="pie-interest">0 · 0%</strong></li>
+						<li><span class="legend-dot application" aria-hidden="true"></span><span>ใบสมัครที่ส่งแล้ว</span><strong id="pie-application">0 · 0%</strong></li>
+					</ul>
+				</div>
+			</section>
+			<section class="panel" aria-labelledby="bar-title">
+				<div class="panel-head"><h2 id="bar-title">จำนวนรายการตามช่วงเวลา</h2><p id="bar-description">แสดงจำนวนสนใจงานและใบสมัครในแต่ละวัน</p></div>
+				<div class="bar-chart" id="period-bars" aria-label="กราฟแท่งแสดงจำนวนรายการตามช่วงเวลา"></div>
+				<div class="chart-key" aria-label="คำอธิบายกราฟ"><span><i style="background:#2878e5"></i>สนใจงาน</span><span><i style="background:#52b788"></i>ใบสมัครที่ส่งแล้ว</span></div>
+			</section>
+		</div>
+	</main>
+	<footer>ข้อมูลสรุปสำหรับผู้ดูแลระบบ NEXTSTEP</footer>
+	<script>
+		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
+		const apiBase=`http://${apiHost}:8765`;
+		const numberFormat=new Intl.NumberFormat("th-TH");
+		const monthFormat=new Intl.DateTimeFormat("th-TH",{month:"short",year:"2-digit"});
+		const dateFormat=new Intl.DateTimeFormat("th-TH",{day:"numeric",month:"short"});
+		const periods={
+			day:{count:14,label:"14 วันล่าสุด",description:"แต่ละแท่งแสดงข้อมูลรายวัน"},
+			month:{count:12,label:"12 เดือนล่าสุด",description:"แต่ละแท่งแสดงข้อมูลรายเดือน"},
+			year:{label:"ทุกปีที่มีข้อมูล",description:"แต่ละแท่งแสดงข้อมูลรายปี"}
+		};
+		let records=[];
+		let activePeriod="day";
+		function parseRecordDate(value){
+			const normalized=typeof value==="string"&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)?`${value.replace(" ","T")}Z`:value;
+			const date=new Date(normalized);
+			return Number.isNaN(date.getTime())?null:date;
+		}
+		function dateKey(date,period){
+			const year=date.getFullYear();
+			const month=String(date.getMonth()+1).padStart(2,"0");
+			const day=String(date.getDate()).padStart(2,"0");
+			return period==="day"?`${year}-${month}-${day}`:period==="month"?`${year}-${month}`:String(year);
+		}
+		function makePeriods(period){
+			const now=new Date();
+			const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+			if(period==="day"){
+				return Array.from({length:periods.day.count},(_,index)=>{
+					const date=new Date(today);
+					date.setDate(today.getDate()-periods.day.count+1+index);
+					return {key:dateKey(date,period),label:dateFormat.format(date),interest:0,application:0};
+				});
+			}
+			if(period==="month"){
+				return Array.from({length:periods.month.count},(_,index)=>{
+					const date=new Date(now.getFullYear(),now.getMonth()-periods.month.count+1+index,1);
+					return {key:dateKey(date,period),label:monthFormat.format(date),interest:0,application:0};
+				});
+			}
+			const years=new Set(records.map(record=>parseRecordDate(record.createdAt)).filter(Boolean).map(date=>date.getFullYear()));
+			if(!years.size)years.add(now.getFullYear());
+			return [...years].sort((a,b)=>a-b).map(year=>({key:String(year),label:String(year+543),interest:0,application:0}));
+		}
+		function percent(value,total){
+			return total?`${(value/total*100).toLocaleString("th-TH",{maximumFractionDigits:1})}%`:"0%";
+		}
+		function renderDashboard(){
+			const buckets=makePeriods(activePeriod);
+			const bucketMap=new Map(buckets.map(bucket=>[bucket.key,bucket]));
+			for(const record of records){
+				const date=parseRecordDate(record.createdAt);
+				if(!date)continue;
+				const bucket=bucketMap.get(dateKey(date,activePeriod));
+				if(!bucket)continue;
+				if(record.recordType==="interest")bucket.interest++;
+				else if(record.recordType==="application")bucket.application++;
+			}
+			const interest=buckets.reduce((sum,bucket)=>sum+bucket.interest,0);
+			const application=buckets.reduce((sum,bucket)=>sum+bucket.application,0);
+			const total=interest+application;
+			document.querySelector("#total-count").textContent=numberFormat.format(total);
+			document.querySelector("#interest-total").textContent=numberFormat.format(interest);
+			document.querySelector("#application-total").textContent=numberFormat.format(application);
+			document.querySelector("#interest-share").textContent=`คิดเป็น ${percent(interest,total)}`;
+			document.querySelector("#application-share").textContent=`คิดเป็น ${percent(application,total)}`;
+			document.querySelector("#range-label").textContent=periods[activePeriod].label;
+			document.querySelector("#pie-total").textContent=numberFormat.format(total);
+			document.querySelector("#pie-interest").textContent=`${numberFormat.format(interest)} · ${percent(interest,total)}`;
+			document.querySelector("#pie-application").textContent=`${numberFormat.format(application)} · ${percent(application,total)}`;
+			const angle=total?interest/total*360:0;
+			const pie=document.querySelector("#record-pie");
+			pie.style.background=total?`conic-gradient(#2878e5 0deg ${angle}deg,#52b788 ${angle}deg 360deg)`:"#e8edf1";
+			pie.setAttribute("aria-label",`ทั้งหมด ${total} รายการ: สนใจงาน ${interest} รายการ ${percent(interest,total)}, ใบสมัคร ${application} รายการ ${percent(application,total)}`);
+			document.querySelector("#bar-description").textContent=periods[activePeriod].description;
+			const root=document.querySelector("#period-bars");
+			root.replaceChildren();
+			if(!total){
+				const empty=document.createElement("div");
+				empty.className="empty";
+				empty.textContent="ไม่พบรายการในช่วงเวลาที่แสดง";
+				root.append(empty);
+				return;
+			}
+			const maxCount=Math.max(1,...buckets.map(bucket=>bucket.interest+bucket.application));
+			for(const bucket of buckets){
+				const row=document.createElement("div");
+				row.className="bar-row";
+				row.setAttribute("aria-label",`${bucket.label}: สนใจงาน ${bucket.interest} รายการ ใบสมัคร ${bucket.application} รายการ`);
+				const label=document.createElement("span");
+				label.className="bar-label";
+				label.textContent=bucket.label;
+				const track=document.createElement("span");
+				track.className="bar-track";
+				track.setAttribute("aria-hidden","true");
+				const interestBar=document.createElement("i");
+				interestBar.className="bar-segment interest";
+				interestBar.style.width=`${bucket.interest/maxCount*100}%`;
+				const applicationBar=document.createElement("i");
+				applicationBar.className="bar-segment application";
+				applicationBar.style.width=`${bucket.application/maxCount*100}%`;
+				track.append(interestBar,applicationBar);
+				const interestValue=document.createElement("strong");
+				interestValue.className="bar-value";
+				interestValue.textContent=numberFormat.format(bucket.interest);
+				const applicationValue=document.createElement("strong");
+				applicationValue.className="bar-value";
+				applicationValue.textContent=numberFormat.format(bucket.application);
+				row.append(label,track,interestValue,applicationValue);
+				root.append(row);
+			}
+		}
+		async function api(path,options={}){
+			const response=await fetch(`${apiBase}${path}`,{credentials:"include",...options});
+			const data=await response.json();
+			if(!response.ok){const error=new Error(data.error||"ดำเนินการไม่สำเร็จ");error.status=response.status;throw error;}
+			return data;
+		}
+		async function loadData(){
+			const status=document.querySelector("#page-status");
+			const refresh=document.querySelector("#refresh");
+			status.classList.remove("error");
+			status.textContent="กำลังโหลดข้อมูล...";
+			refresh.disabled=true;
+			try{
+				const result=await api("/api/admin/jobs");
+				records=result.records;
+				renderDashboard();
+				status.textContent="อัปเดตข้อมูลล่าสุดแล้ว";
+			}catch(error){
+				if(error.status===401){location.replace("admin-login.html");return;}
+				if(error.status===403){location.replace("my-profile.html");return;}
+				status.classList.add("error");
+				status.textContent=`โหลดข้อมูลไม่สำเร็จ: ${error.message}`;
+			}finally{refresh.disabled=false;}
+		}
+		document.querySelectorAll("[data-period]").forEach(button=>button.addEventListener("click",()=>{
+			activePeriod=button.dataset.period;
+			document.querySelectorAll("[data-period]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+			renderDashboard();
+		}));
+		document.querySelector("#refresh").addEventListener("click",loadData);
+		document.querySelector("#logout").addEventListener("click",async()=>{
+			try{await api("/api/auth/logout",{method:"POST"});location.assign("admin-login.html");}
+			catch(error){const status=document.querySelector("#page-status");status.classList.add("error");status.textContent=`ออกจากระบบไม่สำเร็จ: ${error.message}`;}
+		});
+		async function initialize(){
+			const session=await api("/api/auth/session");
+			if(!session.authenticated){location.replace("admin-login.html");return;}
+			if(!session.isAdmin){location.replace("my-profile.html");return;}
+			document.querySelector("#account-name").textContent=session.name;
+			await loadData();
+			document.body.classList.remove("auth-pending");
+		}
+		initialize().catch(error=>{
+			if(error.status===401){location.replace("admin-login.html");return;}
+			const status=document.querySelector("#page-status");
+			status.classList.add("error");
+			status.textContent=`ตรวจสอบสิทธิ์ไม่สำเร็จ: ${error.message}`;
+			document.body.classList.remove("auth-pending");
+		});
+	</script>
+</body>
+</html>

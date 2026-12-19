@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="งานจาก 5 บริษัท พร้อมข้อมูลที่ตั้ง รูปแบบงาน เวลาทำงาน รายได้ และวันสัมภาษณ์">
+	<title>หางานที่ใช่ | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font)}button,input{font:inherit}button{color:inherit;cursor:pointer}
+		.topbar{min-height:68px;background:var(--deep);color:#fff}.topbar-inner{width:min(1160px,calc(100% - 40px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue);font-size:15px}.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}.nav{display:flex;gap:20px;align-items:center}.nav a{color:#d2dae1;text-decoration:none;font-size:12px}.nav a:hover{color:white}.nav .post{padding:9px 13px;border:1px solid #53606d;border-radius:5px}.category-nav{display:flex;align-items:center;gap:7px;color:#d2dae1;font-size:12px}.category-nav select{max-width:170px;padding:7px 25px 7px 9px;border:1px solid #53606d;border-radius:5px;background:#17232e;color:#fff;font:inherit}.category-nav select:focus-visible{outline:2px solid #80b5ff;outline-offset:2px}
+		main{width:min(1160px,calc(100% - 40px));margin:auto;padding:42px 0 52px}.hero{position:relative;overflow:hidden;padding:32px 34px 30px;border-radius:9px;background:#17232e;color:white;animation:rise .45s both}.hero:after{content:"";position:absolute;inset:0 0 0 58%;background:linear-gradient(90deg,#17232e 0%,#17232e22 72%),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85") center 43%/cover;opacity:.65;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:640px}.eyebrow{font:700 10px Manrope,sans-serif;letter-spacing:2px;color:#80b5ff}.hero h1{max-width:590px;margin:9px 0 5px;font-size:clamp(26px,4vw,36px);line-height:1.35;letter-spacing:0}.hero p{margin:0 0 22px;color:#c5cdd5;font-size:13px}.searchbar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;max-width:730px;padding:7px;border-radius:6px;background:#fff}.search-field{display:flex;align-items:center;gap:8px;min-width:0;padding:0 10px;border-right:1px solid #e7eaed;color:#75818d}.search-field span{font-size:15px}.search-field input{width:100%;height:38px;min-width:0;border:0;outline:0;color:var(--ink);font-size:12px}.search-field input::placeholder{color:#89939c}.search-button{padding:0 18px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-size:12px;font-weight:600}.search-button:hover{background:#1767d3}
+		.notice{margin-top:14px;padding:10px 13px;border:1px solid #ead8aa;border-radius:5px;background:#fff9e9;color:#6b551c;font-size:10px}
+		.section{margin-top:32px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:13px}.section-head h2{margin:0;font-size:17px;font-weight:600}.section-head p{margin:2px 0 0;color:var(--muted);font-size:11px}.section-label{color:var(--muted);font-size:11px}
+		.results{margin-top:34px}.results-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.results-heading h2{margin:0;font-size:18px;font-weight:600}.result-count{color:var(--muted);font-size:11px}.filters{display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap}.filter{padding:6px 12px;border:1px solid #dce2e7;border-radius:20px;background:#fff;color:#5a6671;font-size:10px}.filter[aria-pressed=true]{border-color:#a9cbf8;background:#eaf3ff;color:#1768cf}.job-list{display:grid;gap:10px}.job{display:grid;grid-template-columns:106px minmax(0,1fr) auto;gap:15px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:6px;background:#fff;transition:border-color .18s,box-shadow .18s}.job:hover{border-color:#c3d7ee;box-shadow:0 3px 14px #1a2c3b0b}.job-photo{width:106px;height:88px;border-radius:4px;object-fit:cover;background:#e4e9ed}.job-company{color:var(--blue);font-size:10px;font-weight:600}.job h3{margin:3px 0 4px;font-size:14px;font-weight:600;line-height:1.5}.job-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 11px;color:#77828d;font-size:10px}.job-meta span{white-space:normal;line-height:1.5}.interview-date{margin-top:7px;color:#1768cf;font-size:10px;font-weight:600}.job-footer{display:flex;align-items:center;gap:7px;margin-top:7px}.tag{padding:3px 7px;border-radius:3px;background:#f0f3f5;color:#58646e;font-size:9px}.job-actions{display:grid;gap:7px;justify-items:end}.details{padding:6px 10px;border:0;border-radius:4px;background:var(--blue);color:white;font-size:10px}.details:hover{background:#1767d3}.job-actions .secondary,.dialog-actions .secondary{padding:6px 9px;border:1px solid #dce2e7;border-radius:4px;background:#fff;color:#53616e;font-size:10px}.job-actions .secondary[aria-pressed=true],.dialog-actions .secondary[aria-pressed=true]{border-color:#b6d2f5;background:#eef5ff;color:#1768cf}.dialog-actions{display:flex;gap:8px;margin-top:18px}.empty{padding:28px;border:1px dashed #cbd4dc;border-radius:6px;color:var(--muted);text-align:center;font-size:12px}.tips{margin-top:14px;padding:14px;border-left:3px solid var(--blue);background:#eaf2fc;color:#495c70;font-size:10px;line-height:1.8}.tips strong{display:block;color:#1d3858;font-size:11px}
+		dialog{width:min(520px,calc(100% - 28px));padding:0;border:0;border-radius:8px;box-shadow:0 18px 70px #0005}dialog::backdrop{background:#10182099}.dialog-content{padding:22px}.dialog-top{display:flex;justify-content:space-between;gap:12px}.dialog-top h2{margin:0;font-size:19px}.dialog-company{margin:3px 0 14px;color:var(--blue);font-size:12px}.dialog-close{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:white;font-size:17px}.dialog-content p,.dialog-content li{color:#56616b;font-size:12px;line-height:1.8}.dialog-content h3{margin:18px 0 5px;font-size:13px}.dialog-content ul{padding-left:20px}.toast{position:fixed;right:20px;bottom:20px;z-index:5;padding:11px 16px;border-radius:5px;background:#15212c;color:white;font-size:12px;box-shadow:0 5px 20px #0003;animation:rise .2s both}
+		footer{padding:17px 20px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:10px}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+		@media(max-width:850px){.topbar{height:auto}.topbar-inner{min-height:60px;flex-wrap:wrap;padding:9px 0}.nav{width:100%;justify-content:flex-end;gap:12px;flex-wrap:wrap}.category-nav{margin-right:auto}.job{grid-template-columns:85px minmax(0,1fr) auto;gap:10px}.job-photo{width:85px;height:78px}}
+		@media(max-width:650px){.topbar{height:auto}.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{min-height:60px;flex-wrap:wrap;padding:9px 0}.nav{width:100%;justify-content:flex-end;gap:12px;flex-wrap:wrap}.category-nav{margin-right:auto}.category-nav,.nav a{font-size:10px}.category-nav select{max-width:130px;padding:6px 20px 6px 7px}.nav .post{padding:7px}main{padding-top:25px}.hero{padding:25px 18px}.hero:after{inset:0 0 0 35%;opacity:.42}.searchbar{grid-template-columns:1fr;gap:5px}.search-field{border:0;border-bottom:1px solid #e7eaed}.search-button{height:38px}.job{grid-template-columns:72px minmax(0,1fr);gap:10px}.job-photo{width:72px;height:72px;grid-row:span 2}.job-actions{grid-column:2;display:flex;justify-content:flex-start}.job-meta{gap:4px 7px}.results-heading{align-items:end}}
+		@media(max-width:390px){.job h3{font-size:12px}.job-meta{grid-template-columns:1fr;font-size:9px}.section-head{align-items:start;flex-direction:column;gap:3px}}
+		@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+		body{background:radial-gradient(ellipse at 86% 5%,#e6effc 0,transparent 28%),#f5f7f9}
+		.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:72px}
+		.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.nav{gap:7px}.nav a{padding:9px 10px;border-radius:8px;transition:background .18s,color .18s}.nav a:hover{background:#ffffff12;color:#fff}
+		.nav .post{border-color:#ffffff36;background:#ffffff0b}
+		.category-nav select{border-radius:8px}
+		main{width:min(1180px,calc(100% - 48px));padding:30px 0 58px}
+		.hero{min-height:270px;display:flex;align-items:center;padding:36px;border:1px solid #ffffff17;border-radius:18px;background:linear-gradient(120deg,#13263a,#1c3c5a 65%,#285175);box-shadow:0 18px 42px #10243a20}
+		.hero:after{inset:0 0 0 41%;background:linear-gradient(90deg,#17232e 0%,#17232e44 43%,#17232e08 100%),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85") center 43%/cover;opacity:.5}
+		.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a8c9ff;font-size:9px;letter-spacing:2.2px}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:#76d6ad;box-shadow:0 0 0 4px #76d6ad25;content:""}
+		.hero h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.4px}
+		.searchbar{gap:4px;padding:6px;border:1px solid #ffffffa6;border-radius:12px;box-shadow:0 12px 30px #08172736}
+		.search-field span{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#eff5fd;color:#3479c7}
+		.search-field input{height:42px}
+		.search-button{min-height:42px;padding:0 20px;border-radius:8px;background:linear-gradient(135deg,#3988f0,#216bce);transition:transform .18s,box-shadow .18s}
+		.search-button:hover{background:linear-gradient(135deg,#347fe3,#1762c1);box-shadow:0 6px 15px #2878e54a;transform:translateY(-1px)}
+		.notice{padding:12px 15px;border-color:#f0dfb9;border-radius:9px}
+		.section-head h2,.results-heading h2{font-size:20px;letter-spacing:-.2px}
+		.filter{padding:7px 13px;border-color:#e4eaf0;border-radius:20px;transition:background .18s,border-color .18s}
+		.filter[aria-pressed=true]{box-shadow:0 3px 9px #2878e51a}
+		.job{padding:14px;border-color:#e7edf2;border-radius:12px;box-shadow:0 5px 18px #172a3d07;transition:transform .2s,border-color .2s,box-shadow .2s}
+		.job:hover{transform:translateY(-2px);border-color:#bed6f1;box-shadow:0 11px 26px #1a2c3b10}
+		.job-photo{border-radius:9px}
+		.tag{padding:4px 8px;border:1px solid #edf0f3;border-radius:6px}
+		.details,.job-actions .secondary,.dialog-actions .secondary{min-height:31px;padding:6px 10px;border-radius:7px;font-weight:600;transition:background .16s,border-color .16s,transform .16s}
+		.details{background:linear-gradient(135deg,#3988f0,#216bce)}
+		.job-actions .secondary,.dialog-actions .secondary{border-color:#e2e8ee}
+		.empty{border-color:#dbe4eb;border-radius:11px;background:#fff}
+		.tips{border:1px solid #dfeafa;border-left:3px solid var(--blue);border-radius:0 10px 10px 0;background:linear-gradient(100deg,#eff6ff,#f8fbff)}
+		dialog{border-radius:15px;box-shadow:0 24px 80px #06142655}dialog::backdrop{backdrop-filter:blur(3px)}
+		.toast{border-radius:10px;box-shadow:0 9px 26px #10182025}
+		.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:650px){main{width:calc(100% - 28px);padding-top:18px}.hero{min-height:0;padding:25px 18px;border-radius:15px}.hero:after{inset:0 0 0 25%;opacity:.36}.searchbar{padding:6px;border-radius:11px}.search-button{border-radius:8px}.job{border-radius:11px}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+	<header class="topbar"><div class="topbar-inner">
+		<a class="brand" href="#top"><span class="brand-mark">N</span><span>NEXTSTEP<small>FIND WORK THAT MOVES YOU</small></span></a>
+		<nav class="nav" aria-label="เมนูหลัก"><label class="category-nav">หมวดหมู่<select id="categories" aria-label="เลือกหมวดหมู่งาน"></select></label><a href="index.html">หน้าแรก</a><a href="#jobs">ค้นหางาน</a><a href="my-profile.html">โปรไฟล์ของฉัน</a><a href="past5.html">เข้าสู่ระบบ</a><a href="past%202.html">ติดต่อเรา</a></nav>
+	</div></header>
+	<main id="top">
+		<section class="hero">
+			<div class="hero-content"><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h1>งานที่ใช่ เริ่มจากการค้นหา</h1><p>ค้นหาโอกาสใหม่ที่เข้ากับทักษะและชีวิตที่คุณต้องการ</p>
+				<form class="searchbar" id="search-form">
+					<label class="search-field"><span aria-hidden="true">⌕</span><input id="keyword" type="search" placeholder="ตำแหน่งงาน หรือบริษัท" aria-label="ตำแหน่งงานหรือบริษัท"></label>
+					<label class="search-field"><span aria-hidden="true">⌖</span><input id="location" type="search" placeholder="พื้นที่ เช่น กรุงเทพฯ" aria-label="พื้นที่ทำงาน"></label>
+					<button class="search-button" type="submit">ค้นหางาน</button>
+				</form>
+			</div>
+		</section>
+		<section class="results" id="jobs">
+			<div><div class="results-heading"><h2>ตำแหน่งงานแนะนำ</h2><span class="result-count" id="result-count" aria-live="polite"></span></div>
+				<div class="filters" id="work-filters" aria-label="รูปแบบการทำงาน"></div><div class="job-list" id="job-list"></div>
+				<div class="tips"><strong>ก่อนนัดสัมภาษณ์</strong>ตรวจสอบวัน เวลา สถานที่ และรายละเอียดกับฝ่ายบุคคลของบริษัทโดยตรง</div>
+			</div>
+		</section>
+	</main>
+	<footer>NEXTSTEP · โอกาสใหม่ เริ่มต้นได้ทุกวัน</footer>
+	<dialog id="job-dialog" aria-labelledby="dialog-title"><div class="dialog-content" id="dialog-content"></div></dialog>
+	<script>
+		const categories=[
+			{id:"all",name:"ทุกสายงาน",image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80"},
+			{id:"tech",name:"เทคโนโลยี",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"},
+			{id:"design",name:"ดีไซน์และครีเอทีฟ",image:"https://images.unsplash.com/photo-1455390582262-044c4291e9d1?auto=format&fit=crop&w=600&q=80"},
+			{id:"marketing",name:"การตลาด",image:"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80"},
+			{id:"business",name:"ธุรกิจและการเงิน",image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"}
+		];
+		const jobs=[
+			{id:"j1",title:"Senior Frontend Developer",company:"Northstar Digital",category:"tech",location:"อาคารสาทรสแควร์ เขตสาทร กรุงเทพฯ",mode:"hybrid",hours:"จันทร์–ศุกร์ 09:00–18:00 น.",salary:"65,000–90,000 บาท",interview:"10 พ.ย. 2569",image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=80",description:"ร่วมพัฒนาเว็บแอปพลิเคชันที่รองรับผู้ใช้งานจำนวนมาก ทำงานใกล้ชิดกับทีมดีไซน์และผลิตภัณฑ์",requirements:["มีประสบการณ์ React และ TypeScript","เข้าใจการออกแบบ responsive interface","สื่อสารและทำงานร่วมกับทีมได้ดี"]},
+			{id:"j2",title:"Product Designer",company:"Form & Function",category:"design",location:"ทำงานทางไกล · นัดพบที่สำนักงาน เขตวัฒนา กรุงเทพฯ",mode:"remote",hours:"จันทร์–ศุกร์ 10:00–19:00 น.",salary:"50,000–75,000 บาท",interview:"12 พ.ย. 2569",image:"https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=500&q=80",description:"ออกแบบประสบการณ์ดิจิทัลตั้งแต่ทำความเข้าใจผู้ใช้ สร้างต้นแบบ ไปจนถึงส่งมอบงานให้ทีมพัฒนา",requirements:["มีผลงานด้าน product หรือ UX/UI design","ใช้ Figma และทำ prototype ได้","คิดเป็นระบบและใส่ใจรายละเอียด"]},
+			{id:"j3",title:"Digital Marketing Specialist",company:"Goodday Studio",category:"marketing",location:"ย่านนิมมานเหมินท์ อำเภอเมืองเชียงใหม่",mode:"hybrid",hours:"จันทร์–ศุกร์ 09:00–18:00 น.",salary:"35,000–48,000 บาท",interview:"14 พ.ย. 2569",image:"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&q=80",description:"วางแผนและดูแลแคมเปญการตลาดออนไลน์ วิเคราะห์ผลลัพธ์ และนำข้อมูลมาปรับปรุงแคมเปญ",requirements:["มีประสบการณ์ดูแลแคมเปญออนไลน์","อ่านและวิเคราะห์ข้อมูลได้","สื่อสารภาษาไทยได้ดี"]},
+			{id:"j4",title:"Business Analyst",company:"Vertex Partners",category:"business",location:"อาคาร Exchange Tower ถนนสุขุมวิท เขตคลองเตย กรุงเทพฯ",mode:"onsite",hours:"จันทร์–ศุกร์ 08:30–17:30 น.",salary:"45,000–60,000 บาท",interview:"17 พ.ย. 2569",image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80",description:"รวบรวมความต้องการทางธุรกิจ วิเคราะห์กระบวนการ และประสานงานกับทีมเพื่อพัฒนาแนวทางที่เหมาะสม",requirements:["วิเคราะห์ข้อมูลและจัดทำรายงานได้","มีทักษะการสื่อสารและประสานงาน","ยินดีรับผู้มีประสบการณ์ 1 ปีขึ้นไป"]},
+			{id:"j5",title:"Backend Engineer",company:"Cloudpath Technology",category:"tech",location:"True Digital Park เขตพระโขนง กรุงเทพฯ",mode:"remote",hours:"จันทร์–ศุกร์ 09:30–18:30 น.",salary:"60,000–85,000 บาท",interview:"19 พ.ย. 2569",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",description:"ออกแบบและพัฒนา API กับระบบหลังบ้านที่มีความเสถียร พร้อมทำงานร่วมกับทีมพัฒนาผลิตภัณฑ์",requirements:["มีประสบการณ์พัฒนา API และฐานข้อมูล","เข้าใจการ deploy บน cloud","ให้ความสำคัญกับคุณภาพและความปลอดภัยของระบบ"]}
+		];
+		const modeNames={all:"ทุกรูปแบบ",hybrid:"Hybrid",remote:"Remote",onsite:"เข้าออฟฟิศ"};
+		let activeCategory="all",activeMode="all";
+		const categoryRoot=document.querySelector("#categories"),jobRoot=document.querySelector("#job-list"),dialog=document.querySelector("#job-dialog"),dialogContent=document.querySelector("#dialog-content");
+		const TRACKER_KEY="nextstep_job_tracker_v1";
+		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
+		const apiBase=`http://${apiHost}:8765`;
+		function readTracker(){
+			try{
+				const value=JSON.parse(localStorage.getItem(TRACKER_KEY)||"{}");
+				return{applications:Array.isArray(value.applications)?value.applications:[],interests:Array.isArray(value.interests)?value.interests:[]};
+			}catch(error){
+				console.error("อ่านรายการงานที่ติดตามไม่สำเร็จ",error);
+				notify("ไม่สามารถอ่านรายการงานที่บันทึกไว้ได้",true);
+				return{applications:[],interests:[]};
+			}
+		}
+		function notify(message,isError=false){
+			let toast=document.querySelector("#job-toast");
+			if(!toast){toast=document.createElement("div");toast.id="job-toast";toast.className="toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");document.body.append(toast);}
+			toast.textContent=message;
+			toast.style.background=isError?"#8c3434":"";
+			clearTimeout(notify.timer);
+			notify.timer=setTimeout(()=>toast.remove(),3000);
+		}
+		async function updateTracker(job,listName){
+			const tracker=readTracker(),key=`companies:${job.id}`;
+			const alreadySaved=tracker[listName].some(item=>item.key===key);
+			try{
+				const sessionResponse=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+				const session=await sessionResponse.json();
+				if(!session.authenticated){location.assign("past5.html");return;}
+				const recordsResponse=await fetch(`${apiBase}/api/job-records`,{credentials:"include"});
+				const records=await recordsResponse.json();
+				if(!recordsResponse.ok)throw new Error(records.error||"โหลดรายการงานไม่สำเร็จ");
+				const recordType=listName==="applications"?"application":"interest";
+				const existing=records.find(item=>item.jobId===job.id&&item.recordType===recordType);
+				if(listName==="interests"&&existing){
+					const removeResponse=await fetch(`${apiBase}/api/job-records/${existing.id}`,{method:"DELETE",credentials:"include"});
+					if(!removeResponse.ok)throw new Error("นำงานออกจากรายการไม่สำเร็จ");
+					tracker.interests=tracker.interests.filter(item=>item.key!==key);
+				}else if(existing&&listName==="applications"){
+					location.assign("my-profile.html#dashboard-title");return;
+				}else{
+					const saveResponse=await fetch(`${apiBase}/api/job-records`,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({jobId:job.id,recordType})});
+					const result=await saveResponse.json();
+					if(!saveResponse.ok)throw new Error(result.error||"บันทึกรายการงานไม่สำเร็จ");
+					const record={key,source:"companies",id:job.id,title:job.title,company:job.company,location:job.location,salary:job.salary,addedAt:new Date().toISOString(),status:listName==="applications"?"รอแนบเอกสาร":"สนใจงาน"};
+					tracker[listName]=[record,...tracker[listName].filter(item=>item.key!==key)];
+				}
+			}catch(error){notify(error.message,true);return;}
+			try{localStorage.setItem(TRACKER_KEY,JSON.stringify(tracker));}
+			catch(error){console.error("บันทึกรายการงานไม่สำเร็จ",error);notify("บันทึกรายการไม่ได้ พื้นที่จัดเก็บในเบราว์เซอร์อาจไม่เพียงพอ",true);return;}
+			renderJobs();
+			if(dialog.open)showDetails(job);
+			if(listName==="applications"){location.assign("my-profile.html#dashboard-title");return;}
+			notify(alreadySaved?"นำงานออกจากรายการที่สนใจแล้ว":"บันทึกงานที่สนใจแล้ว");
+		}
+		async function syncAccountTracker(){
+			try{
+				const sessionResponse=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+				const session=await sessionResponse.json();
+				if(!session.authenticated)return;
+				const response=await fetch(`${apiBase}/api/job-records`,{credentials:"include"});
+				const records=await response.json();
+				if(!response.ok)throw new Error(records.error||"โหลดรายการงานไม่สำเร็จ");
+				const tracker={applications:[],interests:[]};
+				for(const record of records){
+					const listName=record.recordType==="application"?"applications":"interests";
+					tracker[listName].push({key:`${record.source}:${record.jobId}`,source:record.source,id:record.jobId,title:record.title,company:record.company,location:record.location,salary:record.salary,addedAt:record.createdAt,status:record.status});
+				}
+				localStorage.setItem(TRACKER_KEY,JSON.stringify(tracker));renderJobs();
+			}catch(error){console.error("โหลดรายการงานของบัญชีไม่สำเร็จ",error);notify(error.message,true);}
+		}
+
+		function renderCategories(){
+			categoryRoot.innerHTML=categories.map(item=>`<option value="${item.id}">${item.name}</option>`).join("");
+			categoryRoot.value=activeCategory;
+		}
+
+		function renderModes(){
+			const root=document.querySelector("#work-filters");
+			root.innerHTML=Object.entries(modeNames).map(([id,label])=>`<button class="filter" type="button" data-mode="${id}" aria-pressed="${activeMode===id}">${label}</button>`).join("");
+		}
+
+		function renderJobs(){
+			const keyword=document.querySelector("#keyword").value.trim().toLocaleLowerCase("th"),location=document.querySelector("#location").value.trim().toLocaleLowerCase("th");
+			const visible=jobs.filter(job=>(activeCategory==="all"||job.category===activeCategory)&&(activeMode==="all"||job.mode===activeMode)&&`${job.title} ${job.company} ${job.location}`.toLocaleLowerCase("th").includes(keyword)&&job.location.toLocaleLowerCase("th").includes(location));
+			const tracker=readTracker();
+			document.querySelector("#result-count").textContent=`${visible.length} บริษัท`;
+			jobRoot.innerHTML=visible.length?visible.map(job=>`<article class="job">
+				<img class="job-photo" src="${job.image}" alt="ภาพประกอบ ${job.title}" loading="lazy">
+				<div><div class="job-company">${job.company}</div><h3>${job.title}</h3>
+					<div class="job-meta"><span>⌖ ${job.location}</span><span>฿ ${job.salary}</span><span>↗ ${modeNames[job.mode]}</span><span>◷ ${job.hours}</span></div>
+					<div class="interview-date">วันสัมภาษณ์ (ตัวอย่าง): ${job.interview}</div>
+					<div class="job-footer"><span class="tag">${categories.find(item=>item.id===job.category).name}</span></div>
+				</div>
+				<div class="job-actions"><button class="details" type="button" data-detail="${job.id}">ดูรายละเอียด</button><button class="secondary" type="button" data-interest="${job.id}" aria-pressed="${tracker.interests.some(item=>item.key===`companies:${job.id}`)}">♡ สนใจ</button><button class="secondary" type="button" data-apply="${job.id}">สมัครงาน</button></div>
+			</article>`).join(""):'<div class="empty">ไม่พบตำแหน่งงานที่ตรงกับเงื่อนไข ลองเปลี่ยนคำค้นหาหรือเลือกตัวกรองอื่น</div>';
+		}
+
+		function showDetails(job){
+			if(!job)return;
+			const tracker=readTracker();
+			const isInterested=tracker.interests.some(item=>item.key===`companies:${job.id}`);
+			dialogContent.innerHTML=`<div class="dialog-top"><div><h2 id="dialog-title">${job.title}</h2><p class="dialog-company">${job.company}</p></div><button class="dialog-close" type="button" aria-label="ปิดรายละเอียด">×</button></div>
+				<p>${job.description}</p><p><strong>ที่ตั้ง:</strong> ${job.location}<br><strong>รูปแบบการทำงาน:</strong> ${modeNames[job.mode]}<br><strong>เวลาทำงาน:</strong> ${job.hours}<br><strong>รายได้:</strong> ${job.salary}<br><strong>วันสัมภาษณ์ตัวอย่าง:</strong> ${job.interview}</p>
+				<h3>คุณสมบัติ</h3><ul>${job.requirements.map(item=>`<li>${item}</li>`).join("")}</ul><p>โปรดติดต่อบริษัทเพื่อยืนยันประกาศและวันนัดสัมภาษณ์จริง</p>
+				<div class="dialog-actions"><button class="secondary" type="button" data-dialog-interest="${job.id}" aria-pressed="${isInterested}">${isInterested?"♥ สนใจแล้ว":"♡ สนใจงานนี้"}</button><button class="details" type="button" data-dialog-apply="${job.id}">สมัครงาน</button></div>`;
+			if(dialog.open)dialog.close();
+			dialog.showModal();
+			dialogContent.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
+		}
+
+		categoryRoot.addEventListener("change",()=>{activeCategory=categoryRoot.value;renderJobs()});
+		document.querySelector("#work-filters").addEventListener("click",event=>{
+			const button=event.target.closest("[data-mode]");if(!button)return;
+			activeMode=button.dataset.mode;renderModes();renderJobs();
+		});
+		jobRoot.addEventListener("click",event=>{
+			const detailButton=event.target.closest("[data-detail]");
+			const interestButton=event.target.closest("[data-interest]");
+			const applyButton=event.target.closest("[data-apply]");
+			if(detailButton)showDetails(jobs.find(job=>job.id===detailButton.dataset.detail));
+			else if(interestButton)updateTracker(jobs.find(job=>job.id===interestButton.dataset.interest),"interests");
+			else if(applyButton)updateTracker(jobs.find(job=>job.id===applyButton.dataset.apply),"applications");
+		});
+		dialog.addEventListener("click",event=>{
+			const button=event.target.closest("[data-dialog-interest],[data-dialog-apply]");
+			if(!button)return;
+			const job=jobs.find(item=>item.id===button.dataset.dialogInterest||item.id===button.dataset.dialogApply);
+			if(job)updateTracker(job,button.hasAttribute("data-dialog-apply")?"applications":"interests");
+		});
+		window.addEventListener("storage",event=>{if(event.key===TRACKER_KEY)renderJobs();});
+		document.querySelector("#search-form").addEventListener("submit",event=>{event.preventDefault();renderJobs();});
+		document.querySelector("#search-form").addEventListener("input",renderJobs);
+		dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+		renderCategories();renderModes();renderJobs();syncAccountTracker();
+	</script>
+</body>
+</html>

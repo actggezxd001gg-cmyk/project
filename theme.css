@@ -1,0 +1,142 @@
+:root {
+	--ink: #172431;
+	--muted: #71808e;
+	--line: #e3eaf0;
+	--paper: #f2f5f8;
+	--blue: #2878e5;
+	--deep: #101c29;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background:
+		radial-gradient(ellipse at 86% 5%, #e6effc 0, transparent 28%),
+		#f5f7f9;
+	color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+	font-family: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+	-webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: 3px solid #80b4ff;
+	outline-offset: 3px;
+}
+
+.topbar,
+header:has(.bar) {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: linear-gradient(110deg, #101820, #192b3d);
+	box-shadow: 0 5px 20px #1018201a;
+}
+
+.brand-mark,
+.brand i {
+	border-radius: 10px;
+	box-shadow: 0 5px 14px #2878e533;
+}
+
+.nav a,
+.bar nav a {
+	transition: color .18s, background .18s;
+}
+
+.nav a:hover,
+.bar nav a:hover {
+	color: #fff;
+}
+
+.panel,
+.card,
+.metric,
+.summary-card,
+.stat,
+.profile-card,
+.company-card,
+.aside-card,
+.chart-card,
+.job,
+.job-card,
+.filters-panel {
+	border-color: #e5ebf0;
+	box-shadow: 0 7px 22px #172a3d08;
+}
+
+.field input,
+.field textarea,
+.toolbar input,
+.district-select,
+.search,
+.search-field input,
+.status-select,
+.company-card textarea,
+.chat-form input {
+	transition: border-color .18s, box-shadow .18s;
+}
+
+.field input:focus,
+.field textarea:focus,
+.toolbar input:focus,
+.district-select:focus,
+.search:focus,
+.status-select:focus,
+.company-card textarea:focus,
+.chat-form input:focus {
+	border-color: var(--blue);
+	box-shadow: 0 0 0 3px #2878e51a;
+}
+
+.submit,
+.primary,
+.details,
+.search-button,
+.refresh,
+.save,
+.home-link,
+.search-button,
+.chat-form button {
+	transition: background .18s, box-shadow .18s, transform .18s;
+}
+
+footer {
+	border-color: #e1e8ee;
+}
+
+dialog {
+	border-radius: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .01ms !important;
+	}
+}

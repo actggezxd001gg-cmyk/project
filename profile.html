@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="หน้าผู้ดูแลระบบสำหรับตรวจสอบโปรไฟล์และเอกสารผู้สมัคร">
+	<title>ผู้ดูแลระบบ | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font)}body.auth-pending main,body.auth-pending footer{visibility:hidden}button,input{font:inherit}button{cursor:pointer}
+		.topbar{min-height:68px;background:var(--deep);color:#fff}.topbar-inner{width:min(1120px,calc(100% - 40px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue)}.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}.nav{display:flex;align-items:center;gap:13px}.nav a,.nav span{color:#d2dae1;text-decoration:none;font-size:11px}.nav button{padding:7px 10px;border:1px solid #53606d;border-radius:5px;background:transparent;color:#fff;font-size:10px}
+		main{width:min(1120px,calc(100% - 40px));margin:auto;padding:35px 0 52px}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.eyebrow{color:var(--blue);font:700 10px Manrope,sans-serif;letter-spacing:1.8px}h1{margin:5px 0;font-size:clamp(23px,3vw,30px)}.heading p{margin:0;color:var(--muted);font-size:11px}.heading-actions{display:flex;gap:8px;align-items:center}.heading-actions button{padding:8px 11px;border:1px solid #dce2e7;border-radius:4px;background:#fff;color:#3e4b56;font-size:10px}.heading-actions button.primary{border-color:var(--blue);background:var(--blue);color:#fff}
+		.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.summary-card{padding:12px;border:1px solid var(--line);border-radius:6px;background:#fff}.summary-card span{display:block;color:var(--muted);font-size:10px}.summary-card strong{display:block;margin-top:3px;font:700 21px Manrope,sans-serif}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toolbar p{margin:0;color:var(--muted);font-size:10px}.toolbar input{width:min(300px,55%);height:36px;padding:0 10px;border:1px solid #dce2e7;border-radius:4px;background:#fff;font-size:10px;outline:0}.toolbar input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2878e51a}
+		.chart-card{display:flex;align-items:center;gap:22px;margin-bottom:18px;padding:16px;border:1px solid var(--line);border-radius:6px;background:#fff}.chart-card h2{margin:0 0 12px;font-size:13px}.pie-chart{flex:none;width:136px;height:136px;border-radius:50%;background:#e2e7eb}.chart-legend{display:grid;gap:9px;margin:0;padding:0;list-style:none}.chart-legend li{display:flex;align-items:center;gap:8px;color:#586570;font-size:11px}.chart-legend strong{margin-left:auto;color:var(--ink);font:700 12px Manrope,sans-serif}.legend-dot{flex:none;width:10px;height:10px;border-radius:50%}.legend-dot.with-documents{background:#2878e5}.legend-dot.without-documents{background:#e6aa45}
+		.profiles{display:grid;gap:10px}.profile-card{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;padding:15px;border:1px solid var(--line);border-radius:7px;background:#fff}.avatar{display:grid;place-items:center;width:54px;height:54px;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:#eaf3ff;color:var(--blue);font-size:18px}.avatar img{width:100%;height:100%;object-fit:cover}.identity{min-width:0}.identity-head{display:flex;align-items:start;justify-content:space-between;gap:10px}.identity h2{margin:0;font-size:14px}.nickname{margin-left:5px;color:var(--muted);font-size:10px;font-weight:400}.identity p{margin:4px 0;color:#586570;font-size:10px;overflow-wrap:anywhere}.updated{color:var(--muted)!important;font-size:9px!important}.documents{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.documents button,.avatar-toggle{padding:5px 8px;border:1px solid #dce2e7;border-radius:4px;background:#fff;color:#1768cf;font-size:9px}.documents button:hover,.avatar-toggle:hover{border-color:#a9cbf8;background:#f4f8ff}.empty{padding:28px;border:1px dashed #cbd4dc;border-radius:6px;color:var(--muted);text-align:center;font-size:11px}.status{margin:0 0 11px;color:var(--muted);font-size:10px}.status.error{color:#a53d3d}.toast{position:fixed;right:18px;bottom:18px;z-index:3;padding:10px 14px;border-radius:5px;background:#15212c;color:#fff;font-size:11px}.toast.error{background:#8c3434}footer{padding:16px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:9px}
+		@media(max-width:600px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{padding:9px 0;flex-wrap:wrap}.nav{width:100%;justify-content:flex-end;gap:10px}.heading{align-items:start;flex-direction:column}.heading-actions{width:100%;justify-content:flex-end}.toolbar{align-items:start;flex-direction:column}.toolbar input{width:100%}.profile-card{grid-template-columns:42px minmax(0,1fr);gap:9px;padding:11px}.avatar{width:40px;height:40px}.identity-head{align-items:start;flex-direction:column}.summary{gap:7px}.chart-card{align-items:flex-start;gap:15px;padding:13px}.pie-chart{width:104px;height:104px}}
+		body{background:radial-gradient(ellipse at 86% 5%,#e6effc 0,transparent 28%),#f5f7f9}
+		.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:72px}.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.nav{gap:5px}.nav a{padding:8px 9px;border-radius:8px;transition:background .18s}.nav a:hover{background:#ffffff12;color:#fff}
+		main{width:min(1180px,calc(100% - 48px));padding:35px 0 58px}
+		.heading{margin-bottom:20px;padding:22px 26px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(120deg,#142b43,#1f4569);box-shadow:0 14px 32px #152b4318;color:#fff}
+		.eyebrow{color:#a8c9ff}.heading p{color:#c4d2e0;font-size:12px}
+		.heading-actions button{min-height:35px;padding:8px 12px;border-color:#e2e8ee;border-radius:7px;transition:box-shadow .16s,transform .16s}
+		.heading-actions button.primary{border:0;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 4px 10px #2878e526}
+		.heading-actions button:hover{box-shadow:0 5px 13px #172a3d16;transform:translateY(-1px)}
+		.summary{gap:12px}.summary-card{padding:15px;border-color:#e7edf2;border-radius:12px;box-shadow:0 6px 18px #172a3d08}
+		.summary-card span{font-size:10px}.summary-card strong{font-size:24px}
+		.toolbar{margin:0 0 13px}.toolbar input{height:39px;border-color:#e0e6ec;border-radius:8px}
+		.chart-card{gap:22px;margin-bottom:17px;padding:18px;border-color:#e7edf2;border-radius:13px;box-shadow:0 6px 18px #172a3d08}
+		.chart-card h2{font-size:14px}.pie-chart{width:145px;height:145px;box-shadow:0 6px 16px #172a3d12}
+		.chart-legend li{min-height:35px;padding:6px 9px;border:1px solid #edf1f4;border-radius:8px;background:#fafbfd}
+		.chart-legend strong{padding:3px 7px;border-radius:6px;background:#f0f5fc;color:#285d9f}
+		.profiles{gap:12px}.profile-card{padding:17px;border-color:#e7edf2;border-radius:12px;box-shadow:0 6px 18px #172a3d07;transition:border-color .18s,box-shadow .18s}
+		.profile-card:hover{border-color:#c8dbee;box-shadow:0 10px 24px #172a3d0c}
+		.avatar{width:58px;height:58px;border-color:#dfe9f3;background:linear-gradient(145deg,#eff6ff,#e2efff)}
+		.identity h2{font-size:15px}.identity p{font-size:10px}
+		.documents button,.avatar-toggle{padding:6px 9px;border-color:#e1e8ef;border-radius:7px;transition:background .16s}
+		.empty{border-color:#dbe4eb;border-radius:9px;background:#fff}
+		.status{width:fit-content;padding:6px 10px;border-radius:999px;background:#f4f7f9}
+		.status.error{background:#fff5f4}.toast{border-radius:10px;box-shadow:0 9px 26px #10182025}
+		button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:600px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{min-height:60px}.heading{padding:18px;border-radius:13px}.summary-card{padding:11px}.summary-card strong{font-size:21px}.chart-card{border-radius:11px}.profiles{gap:9px}.profile-card{border-radius:10px}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body class="auth-pending">
+	<header class="topbar"><div class="topbar-inner">
+		<a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXTSTEP<small>ADMIN CONSOLE</small></span></a>
+		<nav class="nav" aria-label="เมนูหลัก"><span id="account-name"></span><a href="Promax.html">สรุปผลตามช่วงเวลา</a><a href="DBTL.html">จัดการบริษัท/ใบสมัคร</a><a href="my-profile.html">โปรไฟล์ของฉัน</a><a href="index.html">หน้าหางาน</a><button id="logout" type="button">ออกจากระบบ</button></nav>
+	</div></header>
+	<main>
+		<div class="heading"><div><div class="eyebrow">ADMIN ONLY</div><h1>โปรไฟล์ผู้สมัคร</h1><p>ข้อมูลส่วนตัวและเอกสารที่ผู้สมัครส่งไว้ในระบบ</p></div><div class="heading-actions"><button class="primary" id="refresh" type="button">รีเฟรชข้อมูล</button></div></div>
+		<div class="summary"><div class="summary-card"><span>บัญชีผู้สมัครทั้งหมด</span><strong id="user-count">0</strong></div><div class="summary-card"><span>เอกสารทั้งหมด</span><strong id="document-count">0</strong></div></div>
+		<section class="chart-card" aria-labelledby="document-chart-title">
+			<div class="pie-chart" id="document-chart" role="img" aria-label="กราฟสัดส่วนบัญชีที่มีและไม่มีเอกสาร"></div>
+			<div><h2 id="document-chart-title">สัดส่วนบัญชีตามเอกสาร</h2><ul class="chart-legend">
+				<li><span class="legend-dot with-documents" aria-hidden="true"></span><span>มีเอกสาร</span><strong id="accounts-with-documents">0</strong></li>
+				<li><span class="legend-dot without-documents" aria-hidden="true"></span><span>ยังไม่มีเอกสาร</span><strong id="accounts-without-documents">0</strong></li>
+			</ul></div>
+		</section>
+		<div class="toolbar"><p id="result-count" role="status" aria-live="polite">กำลังโหลดข้อมูล...</p><input id="search" type="search" placeholder="ค้นหาชื่อ อีเมล หรือเบอร์โทร" aria-label="ค้นหาผู้สมัคร"></div>
+		<p class="status" id="page-status" role="status" aria-live="polite"></p>
+		<section class="profiles" id="profiles" aria-label="รายชื่อผู้สมัคร"></section>
+	</main>
+	<footer>ข้อมูลส่วนบุคคลและเอกสารผู้สมัคร · เข้าถึงได้เฉพาะผู้ดูแลระบบที่กำหนด</footer>
+	<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+	<script>
+		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
+		const apiBase=`http://${apiHost}:8765`;
+		const list=document.querySelector("#profiles");
+		const status=document.querySelector("#page-status");
+		const toast=document.querySelector("#toast");
+		let profiles=[];
+		let toastTimer;
+		function notify(message,isError=false){
+			toast.textContent=message;toast.classList.toggle("error",isError);toast.hidden=false;
+			clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},3500);
+		}
+		async function api(path,options={}){
+			const response=await fetch(`${apiBase}${path}`,{credentials:"include",...options});
+			const data=await response.json();
+			if(!response.ok){const error=new Error(data.error||"ดำเนินการไม่สำเร็จ");error.status=response.status;throw error;}
+			return data;
+		}
+		function makeText(tag,className,text){
+			const node=document.createElement(tag);if(className)node.className=className;node.textContent=text;return node;
+		}
+		async function downloadFile(path){
+			try{
+				const file=await api(path);
+				const blob=await fetch(file.data).then(response=>response.blob());
+				const url=URL.createObjectURL(blob);
+				const link=document.createElement("a");link.href=url;link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+			}catch(error){notify(error.message,true);}
+		}
+		async function showAvatar(userId,avatar){
+			if(avatar.dataset.loaded==="true"){avatar.replaceChildren();avatar.textContent="👤";avatar.dataset.loaded="false";return;}
+			try{
+				const result=await api(`/api/admin/profiles/${userId}/avatar`);
+				const image=document.createElement("img");image.src=result.avatar;image.alt="รูปโปรไฟล์ผู้สมัคร";
+				avatar.replaceChildren(image);avatar.dataset.loaded="true";
+			}catch(error){notify(error.message,true);}
+		}
+		function render(){
+			const query=document.querySelector("#search").value.trim().toLocaleLowerCase("th");
+			profiles=profiles.map(profile=>({...profile,documents:Array.isArray(profile.documents)?profile.documents:profile.documents&&profile.documents.id?[profile.documents]:[]}));
+			const visible=profiles.filter(profile=>`${profile.fullName} ${profile.nickname} ${profile.email} ${profile.phone}`.toLocaleLowerCase("th").includes(query));
+			document.querySelector("#user-count").textContent=String(profiles.length);
+			document.querySelector("#document-count").textContent=String(profiles.reduce((total,profile)=>total+profile.documents.length,0));
+			const accountsWithDocuments=profiles.filter(profile=>profile.documents.length>0).length;
+			const accountsWithoutDocuments=profiles.length-accountsWithDocuments;
+			const documentChart=document.querySelector("#document-chart");
+			document.querySelector("#accounts-with-documents").textContent=String(accountsWithDocuments);
+			document.querySelector("#accounts-without-documents").textContent=String(accountsWithoutDocuments);
+			if(profiles.length){
+				const withDocumentsAngle=accountsWithDocuments/profiles.length*360;
+				documentChart.style.background=`conic-gradient(#2878e5 0deg ${withDocumentsAngle}deg, #e6aa45 ${withDocumentsAngle}deg 360deg)`;
+			}else{
+				documentChart.style.background="#e2e7eb";
+			}
+			documentChart.setAttribute("aria-label",`บัญชีที่มีเอกสาร ${accountsWithDocuments} บัญชี และไม่มีเอกสาร ${accountsWithoutDocuments} บัญชี`);
+			document.querySelector("#result-count").textContent=`แสดง ${visible.length} จาก ${profiles.length} บัญชี`;
+			list.replaceChildren();
+			if(!visible.length){list.append(makeText("div","empty",profiles.length?"ไม่พบผู้สมัครที่ตรงกับคำค้น":"ยังไม่มีบัญชีผู้สมัคร"));return;}
+			for(const profile of visible){
+				const card=document.createElement("article");card.className="profile-card";
+				const avatar=makeText("div","avatar","👤");avatar.setAttribute("aria-label","รูปโปรไฟล์");
+				const content=document.createElement("div");content.className="identity";
+				const head=document.createElement("div");head.className="identity-head";
+				const title=makeText("h2","",profile.fullName||"ยังไม่ระบุชื่อ");
+				if(profile.nickname)title.append(makeText("span","nickname",`(${profile.nickname})`));
+				head.append(title);
+				if(profile.hasAvatar){
+					const button=makeText("button","avatar-toggle","ดูรูป");
+					button.type="button";button.addEventListener("click",()=>showAvatar(profile.userId,avatar));
+					head.append(button);
+				}
+				content.append(head,makeText("p","",`อีเมล: ${profile.email}`),makeText("p","",`โทรศัพท์: ${profile.phone||"ยังไม่ระบุ"}`),makeText("p","updated",`แก้ไขล่าสุด: ${new Date(profile.updatedAt).toLocaleString("th-TH")}`));
+				appendDocuments(content,profile);
+				card.append(avatar,content);
+				list.append(card);
+			}
+		}
+		function appendDocuments(content,profile){
+			const documents=document.createElement("div");documents.className="documents";
+			if(!profile.documents.length){documents.append(makeText("span","","ยังไม่มีเอกสาร"));content.append(documents);return;}
+			for(const file of profile.documents){
+				const button=makeText("button","",`ดาวน์โหลด ${file.name}`);
+				button.type="button";button.addEventListener("click",()=>downloadFile(`/api/admin/profiles/${profile.userId}/documents/${file.id}`));
+				documents.append(button);
+			}
+			content.append(documents);
+		}
+		async function loadProfiles(){
+			status.classList.remove("error");status.textContent="กำลังโหลดข้อมูลผู้สมัคร...";
+			try{profiles=await api("/api/admin/profiles");render();status.textContent="";}
+			catch(error){status.classList.add("error");status.textContent=error.message;}
+		}
+		document.querySelector("#search").addEventListener("input",render);
+		document.querySelector("#refresh").addEventListener("click",loadProfiles);
+		document.querySelector("#logout").addEventListener("click",async()=>{
+			try{await api("/api/auth/logout",{method:"POST"});}catch(error){console.error("ออกจากระบบไม่สำเร็จ",error);}
+			location.assign("past5.html");
+		});
+		async function initialize(){
+			const session=await api("/api/auth/session");
+			if(!session.authenticated){location.replace("past5.html");return;}
+			if(!session.isAdmin){location.replace("my-profile.html");return;}
+			document.querySelector("#account-name").textContent=session.name;
+			await loadProfiles();
+			document.body.classList.remove("auth-pending");
+		}
+		initialize().catch(error=>{if(error.status===401){location.replace("past5.html");return;}console.error("ตรวจสอบสิทธิ์ผู้ดูแลไม่สำเร็จ",error);status.textContent=`เข้าถึงไม่ได้: ${error.message}`;status.classList.add("error");document.body.classList.remove("auth-pending");});
+	</script>
+</body>
+</html>

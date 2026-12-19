@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="ติดต่อทีม NEXTSTEP ฝากอีเมลและเบอร์โทรศัพท์เพื่อให้เราติดต่อกลับ">
+	<title>ติดต่อเรา | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}
+		body{margin:0;background:radial-gradient(600px circle at var(--pointer-x,50%) var(--pointer-y,40%),#2878e51a,transparent 72%),var(--paper);background-attachment:fixed;color:var(--ink);font-family:var(--font)}
+		button,input,textarea{font:inherit}
+		.topbar{height:68px;background:var(--deep);color:#fff}
+		.topbar-inner{width:min(1160px,calc(100% - 40px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}
+		.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue);font-size:15px}
+		.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}
+		.nav{display:flex;align-items:center;gap:20px}
+		.nav a{color:#d2dae1;text-decoration:none;font-size:12px}
+		.nav a:hover{color:#fff}
+		main{width:min(1040px,calc(100% - 40px));margin:auto;padding:48px 0 56px}
+		.intro{margin-bottom:24px}
+		.eyebrow{color:var(--blue);font:700 10px Manrope,sans-serif;letter-spacing:2px}
+		h1{margin:8px 0;font-size:clamp(28px,5vw,40px);line-height:1.35}
+		.intro p{max-width:600px;margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+		.contact-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:18px;align-items:start}
+		.panel{padding:25px;border:1px solid var(--line);border-radius:8px;background:#fff}
+		.panel h2{margin:0 0 5px;font-size:18px;font-weight:600}
+		.panel-intro{margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.7}
+		.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+		.field{display:grid;gap:6px}
+		.field.full{grid-column:1/-1}
+		.field label{font-size:12px;font-weight:500}
+		.field label span{color:var(--muted);font-weight:400}
+		.field input,.field textarea{width:100%;border:1px solid #dce2e7;border-radius:5px;background:#fff;color:var(--ink);outline:0;font-size:12px}
+		.field input{height:42px;padding:0 11px}
+		.field textarea{min-height:110px;padding:10px 11px;resize:vertical}
+		.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2878e51a}
+		.field input::placeholder,.field textarea::placeholder{color:#9aa3ab}
+		.form-hint{grid-column:1/-1;margin:-5px 0 0;color:var(--muted);font-size:10px}
+		.submit{margin-top:17px;padding:10px 19px;border:0;border-radius:5px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+		.submit:hover{background:#1767d3}
+		.status{margin:12px 0 0;color:#915b13;font-size:11px;line-height:1.7}
+		.contact-aside{display:grid;gap:12px}
+		.aside-card{padding:18px;border:1px solid var(--line);border-radius:7px;background:#fff}
+		.aside-card h2{margin:0 0 8px;font-size:14px;font-weight:600}
+		.aside-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+		.aside-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:6px;background:#eaf2fc;color:#2169c3;font-size:17px}
+		.notice{padding:13px;border-left:3px solid #e4ad43;border-radius:3px;background:#fff8e9;color:#70571f;font-size:10px;line-height:1.8}
+		footer{padding:17px 20px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:10px}
+		@media(max-width:700px){main{padding-top:32px}.contact-layout{grid-template-columns:1fr}.contact-aside{grid-template-columns:1fr 1fr}}
+		@media(max-width:480px){.topbar{height:60px}.topbar-inner,main{width:calc(100% - 28px)}.nav{gap:12px}.nav a{font-size:10px}.panel{padding:18px}.fields{grid-template-columns:1fr}.field.full,.form-hint{grid-column:auto}.contact-aside{grid-template-columns:1fr}}
+		body{background:radial-gradient(ellipse at 86% 5%,#e6effc 0,transparent 28%),#f5f7f9}
+		.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:72px}
+		.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.nav a{padding:8px 11px;border-radius:8px;transition:background .18s}.nav a:hover{background:#ffffff12}
+		main{width:min(1080px,calc(100% - 48px));padding:42px 0 58px}
+		.intro{margin-bottom:27px;padding:27px 30px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(120deg,#142b43,#1f4569);box-shadow:0 14px 32px #152b4318;color:#fff}
+		.eyebrow{color:#a8c9ff}.intro h1{margin:8px 0;font-size:clamp(29px,5vw,40px);letter-spacing:-.4px}.intro p{color:#c4d2e0;font-size:13px}
+		.contact-layout{gap:17px}
+		.panel,.aside-card{border-color:#e7edf2;border-radius:14px;background:#fff;box-shadow:0 7px 22px #172a3d08}
+		.panel{padding:26px}.panel h2{font-size:17px}.panel-intro{margin-bottom:21px}
+		.field{gap:7px}.field label{font-size:11px}
+		.field input,.field textarea{border-color:#e0e6ec;border-radius:8px;transition:border-color .16s,box-shadow .16s}
+		.field input:focus,.field textarea:focus{border-color:var(--blue);outline:0}
+		.submit{min-height:40px;padding:10px 20px;border-radius:8px;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 4px 10px #2878e526;transition:transform .16s,box-shadow .16s}
+		.submit:hover{background:linear-gradient(135deg,#347fe3,#1762c1);box-shadow:0 7px 15px #2878e533;transform:translateY(-1px)}
+		.status{padding:10px 12px;border:1px solid #f0dfb9;border-radius:9px;background:#fff9eb;color:#795d21}
+		.contact-aside{gap:13px}.aside-card{padding:20px}.aside-card h2{font-size:15px}
+		.aside-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#edf5ff,#dfeeff)}
+		.notice{border-radius:9px}
+		button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:700px){main{padding-top:28px}.intro{padding:23px 22px;border-radius:14px}.contact-layout{gap:12px}}
+		@media(max-width:480px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{min-height:60px}.intro{padding:21px 17px}.panel{padding:18px;border-radius:12px}.aside-card{border-radius:11px}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXTSTEP<small>FIND WORK THAT MOVES YOU</small></span></a>
+			<nav class="nav" aria-label="เมนูหลัก"><a href="index.html">กลับหน้าหางาน</a></nav>
+		</div>
+	</header>
+	<main>
+		<section class="intro" aria-labelledby="page-title">
+			<div class="eyebrow">LET'S TALK</div>
+			<h1 id="page-title">ติดต่อเรา</h1>
+			<p>มีคำถามเกี่ยวกับตำแหน่งงาน หรือต้องการให้เราติดต่อกลับ ฝากอีเมลหรือเบอร์โทรศัพท์ไว้ได้เลย</p>
+		</section>
+		<div class="contact-layout">
+			<section class="panel" aria-labelledby="form-title">
+				<h2 id="form-title">ฝากข้อมูลให้เราติดต่อกลับ</h2>
+				<p class="panel-intro">กรอกช่องทางติดต่ออย่างน้อยหนึ่งช่อง เพื่อให้ทีมงานติดต่อกลับได้</p>
+				<form id="contact-form">
+					<div class="fields">
+						<div class="field full">
+							<label for="name">ชื่อ</label>
+							<input id="name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="ชื่อของคุณ" required>
+						</div>
+						<div class="field">
+							<label for="email">อีเมล <span>(ไม่บังคับ)</span></label>
+							<input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+						</div>
+						<div class="field">
+							<label for="phone">เบอร์โทรศัพท์ <span>(ไม่บังคับ)</span></label>
+							<input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="08X-XXX-XXXX">
+						</div>
+						<p class="form-hint">ระบุอีเมลหรือเบอร์โทรศัพท์อย่างน้อยหนึ่งช่อง</p>
+						<div class="field full">
+							<label for="message">ข้อความ <span>(ไม่บังคับ)</span></label>
+							<textarea id="message" name="message" maxlength="3000" placeholder="บอกเราได้ว่าต้องการสอบถามเรื่องใด" required></textarea>
+						</div>
+					</div>
+					<button class="submit" type="submit">ส่งข้อมูล</button>
+					<p class="status" id="form-status" role="status" aria-live="polite">ข้อความจะถูกบันทึกให้แอดมินตรวจสอบ และติดต่อกลับตามอีเมลหรือเบอร์ที่ระบุ</p>
+				</form>
+			</section>
+			<aside class="contact-aside" aria-label="ข้อมูลการติดต่อ">
+				<section class="aside-card">
+					<div class="aside-icon" aria-hidden="true">✉</div>
+					<h2>ฝากอีเมลไว้</h2>
+					<p>กรอกอีเมลในแบบฟอร์ม เราจะใช้ช่องทางนี้เพื่อตอบกลับเมื่อระบบรับข้อมูลพร้อมใช้งาน</p>
+				</section>
+				<section class="aside-card">
+					<div class="aside-icon" aria-hidden="true">⌕</div>
+					<h2>ฝากเบอร์โทรศัพท์ไว้</h2>
+					<p>หากสะดวกให้ติดต่อทางโทรศัพท์ ระบุเบอร์ในแบบฟอร์มได้ โดยไม่จำเป็นต้องกรอกทั้งอีเมลและเบอร์</p>
+				</section>
+				<section class="aside-card">
+					<div class="aside-icon" aria-hidden="true">↗</div>
+					<h2>ช่องทางอื่น</h2>
+					<p><a href="mailto:rin123@gmail.com">Gmail: rin123@gmail.com</a><br><a href="https://www.facebook.com/search/top/?q=nex%20stea" target="_blank" rel="noopener noreferrer">ค้นหา Facebook: nex stea</a><br><a href="https://line.me/" target="_blank" rel="noopener noreferrer">เปิด LINE แล้วค้นหา: nex stea</a></p>
+				</section>
+				<div class="notice">ข้อความจากแบบฟอร์มจะถูกบันทึกในระบบให้แอดมินตรวจสอบ ส่วนการติดต่อ Facebook และ LINE ให้ค้นหาชื่อบัญชีที่ระบุในแอป</div>
+			</aside>
+		</div>
+	</main>
+	<footer>NEXTSTEP · โอกาสใหม่ เริ่มต้นได้ทุกวัน</footer>
+	<script>
+		const form = document.querySelector("#contact-form");
+		const email = document.querySelector("#email");
+		const phone = document.querySelector("#phone");
+		const status = document.querySelector("#form-status");
+
+		form.addEventListener("submit", async event => {
+			event.preventDefault();
+			if (!email.value.trim() && !phone.value.trim()) {
+				status.textContent = "กรุณาระบุอีเมลหรือเบอร์โทรศัพท์อย่างน้อยหนึ่งช่อง";
+				status.setAttribute("role", "alert");
+				phone.focus();
+				return;
+			}
+			const button=form.querySelector(".submit");
+			button.disabled=true;
+			status.textContent="กำลังส่งข้อความ...";
+			try{
+				const host=location.hostname==="localhost"?"localhost":"127.0.0.1";
+				const response=await fetch(`http://${host}:8765/api/contact-submissions`,{
+					method:"POST",
+					headers:{"Content-Type":"application/json"},
+					body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+				});
+				const result=await response.json();
+				if(!response.ok)throw new Error(result.error||"ส่งข้อความไม่สำเร็จ");
+				form.reset();
+				status.textContent="ส่งข้อความแล้ว แอดมินได้รับข้อมูลและจะติดต่อกลับ";
+			}catch(error){
+				status.textContent=error.message;
+				status.setAttribute("role","alert");
+			}finally{
+				button.disabled=false;
+			}
+		});
+
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			let targetX = 50;
+			let targetY = 40;
+			let currentX = targetX;
+			let currentY = targetY;
+			let animationFrame = null;
+
+			function moveBackground() {
+				currentX += (targetX - currentX) * 0.08;
+				currentY += (targetY - currentY) * 0.08;
+				document.body.style.setProperty("--pointer-x", `${currentX}%`);
+				document.body.style.setProperty("--pointer-y", `${currentY}%`);
+
+				if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+					animationFrame = requestAnimationFrame(moveBackground);
+				} else {
+					animationFrame = null;
+				}
+			}
+
+			window.addEventListener("mousemove", event => {
+				targetX = event.clientX / window.innerWidth * 100;
+				targetY = event.clientY / window.innerHeight * 100;
+				if (animationFrame === null) animationFrame = requestAnimationFrame(moveBackground);
+			});
+			document.documentElement.addEventListener("mouseleave", () => {
+				targetX = 50;
+				targetY = 40;
+				if (animationFrame === null) animationFrame = requestAnimationFrame(moveBackground);
+			});
+		}
+	</script>
+</body>
+</html>

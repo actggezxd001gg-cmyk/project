@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="ค้นหางานในจังหวัดหนองบัวลำภู เลือกสายงานและพื้นที่ที่สนใจ">
+	<title>หางานในหนองบัวลำภู | NEXTSTEP</title>
+	<script>
+		(()=>{
+			const systemTheme=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+			try{
+				const savedTheme=localStorage.getItem("nextstep-theme");
+				document.documentElement.dataset.theme=savedTheme==="dark"||savedTheme==="light"?savedTheme:systemTheme;
+			}catch(error){
+				console.error("อ่านการตั้งค่าโหมดสีไม่สำเร็จ",error);
+				document.documentElement.dataset.theme=systemTheme;
+			}
+		})();
+	</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}
+		body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font)}
+		button,input,select{font:inherit}
+		button{cursor:pointer}
+		.topbar{min-height:68px;background:var(--deep);color:#fff}
+		.topbar-inner{width:min(1160px,calc(100% - 40px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+		.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}
+		.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue);font-size:15px}
+		.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}
+		.nav{display:flex;align-items:center;gap:18px}
+		.nav a{color:#d2dae1;text-decoration:none;font-size:12px}
+		.nav a:hover{color:#fff}
+		.nav .post{padding:9px 13px;border:1px solid #53606d;border-radius:5px}
+		.nav .account-chip{display:flex;align-items:center;gap:8px;max-width:180px;padding:4px 9px 4px 5px;border:1px solid #ffffff30;border-radius:24px;background:#ffffff0b}
+		.account-avatar{display:grid;place-items:center;width:34px;height:34px;flex:none;overflow:hidden;border:1px solid #ffffff40;border-radius:50%;background:linear-gradient(145deg,#3988f0,#216bce);color:#fff;font-size:13px;font-weight:700}
+		.account-avatar img{width:100%;height:100%;object-fit:cover}
+		.account-details{display:grid;min-width:0;gap:1px}
+		.account-details strong{overflow:hidden;color:#fff;font-size:10px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+		.account-details small{color:#aab8c5;font-size:9px}
+		.nav .account-chip[hidden],.nav a[hidden]{display:none}
+		main{width:min(1160px,calc(100% - 40px));margin:auto;padding:32px 0 52px}
+		.hero{position:relative;overflow:hidden;padding:32px;border-radius:9px;background:#17232e;color:#fff;animation:rise .4s both}
+		.hero:after{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#17232ee8 0%,#17232e9c 48%,#17232e35 100%);content:"";opacity:.85;pointer-events:none}
+		.hero-slideshow{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit}
+		.hero-slide{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center 43%;opacity:0;transition:opacity .6s ease}
+		.hero-slide.is-active{opacity:1}
+		.hero-slide-controls{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;align-items:center;gap:8px;pointer-events:auto}
+		.hero-slide-controls button{display:grid;place-items:center;min-width:30px;height:30px;padding:0;border:1px solid #ffffff75;border-radius:50%;background:#10243a99;color:#fff;box-shadow:0 2px 8px #08172740}
+		.hero-slide-controls button:hover{background:#10243ad9}
+		.hero-slide-dots{display:flex;align-items:center;gap:5px}
+		.hero-slide-controls .hero-slide-dot{min-width:8px;width:8px;height:8px;border:0;background:#ffffffa8;box-shadow:none}
+		.hero-slide-controls .hero-slide-dot[aria-current="true"]{width:19px;border-radius:8px;background:#fff}
+		.hero-content{position:relative;z-index:2;max-width:760px}
+		.eyebrow{color:#80b5ff;font:700 10px Manrope,sans-serif;letter-spacing:2px}
+		.hero h1{max-width:650px;margin:9px 0 5px;font-size:clamp(26px,4vw,36px);line-height:1.35}
+		.hero p{margin:0 0 20px;color:#c5cdd5;font-size:13px}
+		.location-pill{display:inline-flex;align-items:center;gap:6px;margin-bottom:17px;padding:5px 10px;border:1px solid #60707e;border-radius:20px;color:#e3eaf0;font-size:11px}
+		.searchbar{display:grid;grid-template-columns:1.15fr 1fr auto;gap:7px;max-width:780px;padding:7px;border-radius:6px;background:#fff}
+		.search-field{display:flex;align-items:center;gap:9px;min-width:0;padding:0 10px;border-right:1px solid #e7eaed;color:#75818d}
+		.search-field span{font-size:16px}
+		.search-field input{width:100%;height:39px;min-width:0;border:0;outline:0;color:var(--ink);font-size:12px}
+		.search-field input::placeholder{color:#89939c}
+		.search-button{padding:0 19px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-size:12px;font-weight:600}
+		.search-button:hover{background:#1767d3}
+		.section{margin-top:30px}
+		.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:13px}
+		.section-head h2{margin:0;font-size:18px;font-weight:600}
+		.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+		.section-link{color:var(--blue);font-size:11px;text-decoration:none}
+		.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+		.category-card{min-height:115px;padding:14px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);text-align:left;transition:border-color .18s,transform .18s,box-shadow .18s}
+		.category-card:hover,.category-card[aria-pressed="true"]{transform:translateY(-2px);border-color:#a9cbf8;box-shadow:0 4px 14px #1a2c3b0d}
+		.category-card[aria-pressed="true"]{background:#f4f8ff}
+		.category-icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:8px;border-radius:6px;background:#eaf3ff;color:var(--blue);font-size:15px}
+		.category-card strong{display:block;font-size:11px;line-height:1.5}
+		.category-card small{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+		.jobs-section{margin-top:31px}
+		.jobs-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:13px}
+		.jobs-heading h2{margin:0;font-size:19px;font-weight:600}
+		.jobs-heading p{margin:3px 0 0;color:var(--muted);font-size:11px}
+		.result-count{color:var(--muted);font-size:11px;white-space:nowrap}
+		.jobs-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:15px;align-items:start}
+		.filters-panel,.job-card{border:1px solid var(--line);border-radius:7px;background:#fff}
+		.filters-panel{padding:17px}
+		.filters-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+		.filters-title h3{margin:0;font-size:13px}
+		.clear-filters{padding:0;border:0;background:transparent;color:var(--blue);font-size:10px}
+		.filter-group+.filter-group{margin-top:17px;padding-top:15px;border-top:1px solid #edf0f2}
+		.filter-group h4{margin:0 0 10px;font-size:11px}
+		.filter-option{display:flex;align-items:center;gap:8px;margin:9px 0;color:#58646e;font-size:10px}
+		.filter-option input{accent-color:var(--blue)}
+		.district-select{width:100%;height:36px;padding:0 8px;border:1px solid #dce2e7;border-radius:4px;background:#fff;color:var(--ink);font-size:10px}
+		.job-list{display:grid;gap:9px}
+		.job-card{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:start;padding:15px;transition:border-color .18s,box-shadow .18s}
+		.job-card:hover{border-color:#c3d7ee;box-shadow:0 3px 14px #1a2c3b0b}
+		.company-mark{display:grid;place-items:center;width:46px;height:46px;border:1px solid #e3e9ee;border-radius:6px;background:#f7f9fa;color:#506272;font:700 14px Manrope,sans-serif}
+		.job-main{min-width:0}
+		.job-company{color:#586c7d;font-size:10px}
+		.job-card h3{margin:3px 0 6px;font-size:14px;font-weight:600;line-height:1.5}
+		.job-card h3 button{padding:0;border:0;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+		.job-card h3 button:hover{color:var(--blue)}
+		.job-meta{display:flex;gap:12px;flex-wrap:wrap;color:#77828d;font-size:10px}
+		.job-meta span{white-space:nowrap}
+		.job-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+		.tag{padding:3px 7px;border-radius:3px;background:#f0f3f5;color:#58646e;font-size:9px}
+		.job-action{display:grid;justify-items:end;gap:8px}
+		.details{padding:6px 10px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-size:10px}
+		.details:hover{background:#1767d3}
+		.job-action .secondary,.dialog-actions .secondary{padding:6px 9px;border:1px solid #dce2e7;border-radius:4px;background:#fff;color:#53616e;font-size:10px}
+		.job-action .secondary[aria-pressed=true],.dialog-actions .secondary[aria-pressed=true]{border-color:#b6d2f5;background:#eef5ff;color:#1768cf}
+		.dialog-actions{display:flex;gap:8px;margin-top:18px}
+		.empty{padding:30px;border:1px dashed #cbd4dc;border-radius:6px;background:#fff;color:var(--muted);text-align:center;font-size:12px}
+		.tips{margin-top:15px;padding:13px;border-left:3px solid var(--blue);background:#eaf2fc;color:#495c70;font-size:10px;line-height:1.8}
+		.tips strong{display:block;color:#1d3858;font-size:11px}
+		dialog{width:min(520px,calc(100% - 28px));padding:0;border:0;border-radius:8px;box-shadow:0 18px 70px #0005}
+		dialog::backdrop{background:#10182099}
+		.dialog-content{padding:22px}
+		.dialog-top{display:flex;justify-content:space-between;gap:12px}
+		.dialog-top h2{margin:0;font-size:19px}
+		.dialog-company{margin:3px 0 14px;color:var(--blue);font-size:12px}
+		.dialog-close{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:17px}
+		.dialog-content p,.dialog-content li{color:#56616b;font-size:12px;line-height:1.8}
+		.dialog-content h3{margin:18px 0 5px;font-size:13px}
+		.dialog-content ul{padding-left:20px}
+		.chat-launcher{position:fixed;right:22px;bottom:22px;z-index:4;display:flex;align-items:center;gap:8px;padding:12px 16px;border:0;border-radius:28px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;box-shadow:0 6px 22px #17232e35}
+		.chat-launcher:hover{background:#1767d3}
+		.chat-widget{position:fixed;right:22px;bottom:82px;z-index:4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 110px));border:1px solid #dce2e7;border-radius:10px;background:#fff;box-shadow:0 12px 42px #1018202b}
+		.chat-widget[hidden]{display:none}
+		.chat-header{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:var(--deep);color:#fff}
+		.chat-heading{display:flex;align-items:center;gap:10px}
+		.chat-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);font:700 13px Manrope,sans-serif}
+		.chat-heading strong{display:block;font-size:12px}
+		.chat-heading small{display:block;margin-top:2px;color:#b9c5cf;font-size:10px}
+		.chat-close{width:30px;height:30px;border:1px solid #53606d;border-radius:50%;background:transparent;color:#fff;font-size:18px}
+		.chat-messages{display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding:14px;background:#f5f7f8}
+		.chat-message{max-width:88%;padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+		.chat-message.bot{align-self:flex-start;border:1px solid #e4e9ed;background:#fff;color:#35414b;border-top-left-radius:3px}
+		.chat-message.user{align-self:flex-end;background:#e8f1ff;color:#1b477d;border-top-right-radius:3px}
+		.chat-suggestions{display:flex;gap:6px;overflow-x:auto;padding:9px 11px 0;background:#fff}
+		.chat-suggestions button{flex:none;padding:6px 9px;border:1px solid #dce2e7;border-radius:16px;background:#fff;color:#4d5c69;font-size:10px}
+		.chat-suggestions button:hover{border-color:#a9cbf8;color:var(--blue)}
+		.chat-form{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 11px 12px;background:#fff}
+		.chat-form input{min-width:0;height:39px;padding:0 11px;border:1px solid #dce2e7;border-radius:5px;outline:0;font:inherit;font-size:11px}
+		.chat-form input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2878e51a}
+		.chat-form button{padding:0 13px;border:0;border-radius:5px;background:var(--blue);color:#fff;font-size:11px;font-weight:600}
+		.chat-form button:hover{background:#1767d3}
+		.toast{position:fixed;left:50%;bottom:88px;z-index:10;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border:1px solid #a9dec1;border-radius:12px;background:#176b48;color:#fff;box-shadow:0 10px 30px #10243a35;font-size:12px;line-height:1.55;overflow-wrap:anywhere;transform:translateX(-50%);animation:toast-in .2s ease-out both}
+		.toast:before{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:#ffffff24;font-size:13px;font-weight:700;content:"✓"}
+		.toast--error{border-color:#f0b4b4;background:#8c3434}
+		.toast--error:before{content:"!"}
+		@keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+		footer{padding:17px 20px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:10px}
+		@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+		@media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+		@media(max-width:760px){.topbar-inner{align-items:flex-start;flex-direction:column;justify-content:center;gap:9px;padding:12px 0}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:10px}.nav .post{padding:6px 8px}.jobs-layout{grid-template-columns:190px minmax(0,1fr)}.job-card{grid-template-columns:40px minmax(0,1fr) auto;gap:9px;padding:12px}.company-mark{width:40px;height:40px}}
+		@media(max-width:600px){main{padding-top:20px}.hero{padding:23px 18px}.hero:after{inset:0 0 0 33%;opacity:.4}.searchbar{grid-template-columns:1fr;gap:5px}.search-field{border:0;border-bottom:1px solid #e7eaed}.search-button{height:39px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-card{min-height:104px}.jobs-layout{grid-template-columns:1fr}.filters-panel{padding:13px}.filters-title{margin-bottom:10px}.filter-group+.filter-group{margin-top:12px;padding-top:12px;border-top:1px solid #edf0f2}.filter-option{display:inline-flex;margin:5px 9px 5px 0}.job-card{grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:11px}.company-mark{width:38px;height:38px}.job-card h3{font-size:12px}.job-meta{gap:7px;font-size:9px}.details{padding:6px 8px;font-size:9px}.chat-launcher{right:14px;bottom:14px;padding:11px 14px}.chat-widget{right:14px;bottom:72px;height:min(500px,calc(100dvh - 88px))}}
+		@media(max-width:380px){.topbar-inner,main{width:calc(100% - 24px)}.nav{flex-wrap:wrap;justify-content:flex-start}.jobs-heading{align-items:start;flex-direction:column;gap:3px}.job-card{grid-template-columns:32px minmax(0,1fr) auto;gap:7px}.company-mark{width:32px;height:32px;font-size:11px}.job-meta span{white-space:normal}}
+		@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+		body{background:radial-gradient(ellipse at 86% 5%,#e6effc 0,transparent 28%),#f5f7f9}
+		.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:72px}
+		.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.nav{gap:7px}
+		.nav a{padding:9px 10px;border-radius:8px;transition:background .18s,color .18s}
+		.nav a:hover{background:#ffffff12;color:#fff}
+		.nav .post{border-color:#ffffff36;background:#ffffff0b}
+		.nav .post:hover{border-color:#a8c9ff;background:#ffffff17}
+		main{width:min(1180px,calc(100% - 48px));padding:30px 0 58px}
+		.hero{min-height:300px;display:flex;align-items:center;padding:38px;border:1px solid #ffffff17;border-radius:19px;background:linear-gradient(120deg,#13263a,#1c3c5a 65%,#285175);box-shadow:0 18px 42px #10243a20}
+		.hero:after{inset:0;background:linear-gradient(90deg,#17232ee8 0%,#17232e9c 48%,#17232e35 100%);opacity:.85}
+		.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border:1px solid #ffffff36;border-radius:8px;background:#ffffff0b;color:#e5edf5;font-size:10px;font-weight:600;white-space:nowrap;transition:background .18s,border-color .18s}
+		.theme-toggle:hover{border-color:#a8c9ff;background:#ffffff17}
+		html[data-theme="dark"]{color-scheme:dark;--ink:#e6edf4;--muted:#a9b6c3;--line:#354657;--paper:#111a23}
+		html[data-theme="dark"] body{background:radial-gradient(ellipse at 86% 5%,#1d2c3c 0,transparent 28%),#0f1720;color:var(--ink)}
+		html[data-theme="dark"] .category-card,html[data-theme="dark"] .filters-panel,html[data-theme="dark"] .job-card,html[data-theme="dark"] .empty{border-color:#344555;background:#18232e;color:var(--ink);box-shadow:0 6px 20px #0003}
+		html[data-theme="dark"] .category-card[aria-pressed="true"]{background:#1c3045}
+		html[data-theme="dark"] .category-icon{background:#243a50;color:#8ab9ff}
+		html[data-theme="dark"] .searchbar{border:1px solid #3a4b5c;background:#18232e}
+		html[data-theme="dark"] .search-field{border-color:#3a4b5c;color:#b8c5d1}
+		html[data-theme="dark"] .search-field input{background:transparent;color:var(--ink)}
+		html[data-theme="dark"] .search-field input::placeholder{color:#a6b3bf}
+		html[data-theme="dark"] .section-head p,html[data-theme="dark"] .jobs-heading p,html[data-theme="dark"] .result-count,html[data-theme="dark"] .job-company,html[data-theme="dark"] .job-meta{color:var(--muted)}
+		html[data-theme="dark"] .tag{border-color:#344555;background:#202d39;color:#c5d0da}
+		html[data-theme="dark"] .company-mark{border-color:#3a4b5c;background:#202d39;color:#d4e0ea}
+		html[data-theme="dark"] .filter-option{color:#c3ced8}
+		html[data-theme="dark"] .district-select,html[data-theme="dark"] .chat-form input{border-color:#3a4b5c;background:#18232e;color:var(--ink)}
+		html[data-theme="dark"] .filter-group+.filter-group{border-color:#33414f}
+		html[data-theme="dark"] .tips{border-color:#29496b;background:#17283a;color:#c0cfde}
+		html[data-theme="dark"] .tips strong{color:#d7e8fb}
+		html[data-theme="dark"] footer{border-color:#293744;color:#a9b6c3}
+		html[data-theme="dark"] dialog{background:#18232e;color:var(--ink)}
+		html[data-theme="dark"] .dialog-content p,html[data-theme="dark"] .dialog-content li{color:#c3ced8}
+		html[data-theme="dark"] .dialog-close{border-color:#3a4b5c;background:#202d39;color:#e6edf4}
+		html[data-theme="dark"] .promo-content{background:linear-gradient(145deg,#18232e,#1c2a38 65%,#203449)}
+		html[data-theme="dark"] .promo-content h2{color:#e6edf4}
+		html[data-theme="dark"] .promo-description{color:#c1ced9}
+		html[data-theme="dark"] .promo-note{color:#a9b6c3}
+		html[data-theme="dark"] .promo-badge,html[data-theme="dark"] .promo-actions a:not(.primary){border-color:#3a4b5c;background:#202d39;color:#d4e0ea}
+		html[data-theme="dark"] .chat-messages{background:#111a23}
+		html[data-theme="dark"] .chat-message.bot{border-color:#344555;background:#1b2834;color:#e0e8ef}
+		html[data-theme="dark"] .chat-message.user{background:#203b58;color:#d9eaff}
+		html[data-theme="dark"] .chat-suggestions,html[data-theme="dark"] .chat-form{background:#18232e}
+		html[data-theme="dark"] .chat-suggestions button{border-color:#3a4b5c;background:#202d39;color:#d4e0ea}
+		html[data-theme="dark"] .job-action .secondary,html[data-theme="dark"] .dialog-actions .secondary{border-color:#3a4b5c;background:#202d39;color:#d4e0ea}
+		html[data-theme="dark"] .job-action .secondary:hover,html[data-theme="dark"] .dialog-actions .secondary:hover{border-color:#607fa0;background:#263a4d;color:#eef6ff}
+		html[data-theme="dark"] .job-action .secondary[aria-pressed=true],html[data-theme="dark"] .dialog-actions .secondary[aria-pressed=true]{border-color:#4975a4;background:#203b58;color:#d9eaff}
+		.eyebrow{font-size:11px}
+		.hero h1{font-size:clamp(32px,4.2vw,46px);text-shadow:0 2px 12px #0008}
+		.hero p{font-size:15px;line-height:1.8;color:#f0f4f8;text-shadow:0 1px 5px #0008}
+		.location-pill{font-size:12px;background:#10182055;text-shadow:0 1px 3px #0008}
+		.search-field input{font-size:13px}
+		.search-button{font-size:13px;font-weight:700}
+		.hero:before{position:absolute;right:-110px;bottom:-235px;width:470px;height:470px;border:1px solid #ffffff17;border-radius:50%;box-shadow:0 0 0 42px #ffffff08,0 0 0 85px #ffffff05;content:""}
+		.hero-content{max-width:760px}
+		.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a8c9ff;font-size:9px;letter-spacing:2.2px}
+		.eyebrow:before{width:7px;height:7px;border-radius:50%;background:#76d6ad;box-shadow:0 0 0 4px #76d6ad25;content:""}
+		.hero h1{max-width:600px;margin:12px 0 7px;font-size:clamp(29px,4vw,42px);letter-spacing:-.4px;line-height:1.28}
+		.hero p{margin-bottom:17px;color:#d0dbe6;font-size:13px}
+		.location-pill{margin-bottom:16px;padding:6px 11px;border-color:#ffffff35;background:#ffffff0c;color:#f0f5fa}
+		.searchbar{gap:4px;max-width:800px;padding:6px;border:1px solid #ffffffa6;border-radius:12px;box-shadow:0 12px 30px #08172736}
+		.search-field{gap:8px;padding:0 11px}
+		.search-field span{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#eff5fd;color:#3479c7;font-size:16px}
+		.search-field input{height:42px;font-size:11px}
+		.search-field input:focus{outline:0}
+		.search-button{min-height:42px;padding:0 20px;border-radius:8px;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 4px 11px #2878e533;transition:transform .18s,box-shadow .18s}
+		.search-button:hover{background:linear-gradient(135deg,#347fe3,#1762c1);box-shadow:0 6px 15px #2878e54a;transform:translateY(-1px)}
+		.section{margin-top:35px}
+		.section-head{margin-bottom:15px}
+		.section-head h2,.jobs-heading h2{font-size:20px;letter-spacing:-.2px}
+		.section-head p,.jobs-heading p{font-size:11px}
+		.section-link{padding:7px 10px;border-radius:7px;background:#eef5ff;font-weight:600;transition:background .18s}
+		.section-link:hover{background:#e2efff}
+		.category-grid{gap:11px}
+		.category-card{position:relative;overflow:hidden;min-height:126px;padding:15px;border-color:#e7edf2;border-radius:12px;box-shadow:0 5px 16px #172a3d08;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+		.category-card:after{position:absolute;right:-23px;bottom:-35px;width:85px;height:85px;border-radius:50%;background:#2878e508;content:"";transition:transform .2s}
+		.category-card:hover,.category-card[aria-pressed="true"]{transform:translateY(-3px);border-color:#a9cbf8;box-shadow:0 10px 24px #1a2c3b12}
+		.category-card:hover:after{transform:scale(1.35)}
+		.category-card[aria-pressed="true"]{background:linear-gradient(145deg,#fff,#f2f7ff)}
+		.category-icon{position:relative;z-index:1;width:36px;height:36px;margin-bottom:10px;border-radius:10px;background:linear-gradient(145deg,#eaf3ff,#dceaff);font-size:17px}
+		.category-card strong{position:relative;z-index:1;font-size:11px}
+		.category-card small{position:relative;z-index:1;color:#84909a;font-size:9px}
+		.jobs-section{margin-top:38px}
+		.jobs-heading{margin-bottom:15px}
+		.jobs-heading h2{font-size:21px}
+		.result-count{padding:6px 10px;border:1px solid #e4eaf0;border-radius:20px;background:#fff;color:#5e6b77;font-size:10px}
+		.jobs-layout{grid-template-columns:238px minmax(0,1fr);gap:17px}
+		.filters-panel,.job-card{border-color:#e7edf2;border-radius:12px;background:#fff;box-shadow:0 5px 18px #172a3d07}
+		.filters-panel{position:sticky;top:88px;padding:17px}
+		.filters-title h3{font-size:13px}
+		.clear-filters{padding:5px 7px;border-radius:6px;font-weight:500;transition:background .18s}
+		.clear-filters:hover{background:#eef5ff}
+		.filter-group+.filter-group{margin-top:15px;padding-top:14px}
+		.filter-group h4{font-size:11px}
+		.filter-hint{margin:5px 0 0;color:#84909a;font-size:9px;line-height:1.55}
+		.filter-option{min-height:25px;gap:8px;color:#52606c;font-size:10px;cursor:pointer}
+		.filter-option input{width:14px;height:14px;margin:0;accent-color:var(--blue)}
+		.district-select{height:38px;border-color:#e0e6ec;border-radius:8px;font-size:10px}
+		.district-select:focus{border-color:#8bb7f1;outline:3px solid #2878e51a}
+		.job-list{gap:11px}
+		.job-card{grid-template-columns:50px minmax(0,1fr) auto;gap:14px;padding:17px;transition:transform .2s,border-color .2s,box-shadow .2s}
+		.job-card:hover{transform:translateY(-2px);border-color:#bed6f1;box-shadow:0 11px 26px #1a2c3b10}
+		.company-mark{width:48px;height:48px;border-color:#e0e9f1;border-radius:11px;background:linear-gradient(145deg,#f3f7fb,#eaf1f8);color:#365976;font-size:15px}
+		.job-company{color:#71808d;font-size:10px}
+		.job-card h3{margin:4px 0 8px;font-size:14px}
+		.job-meta{gap:8px 13px;color:#75818d;font-size:10px}
+		.job-tags{gap:6px;margin-top:11px}
+		.tag{padding:4px 8px;border:1px solid #edf0f3;border-radius:6px;background:#f6f8fa;color:#5a6671;font-size:9px}
+		.job-action{justify-items:stretch;gap:7px}
+		.job-action .details,.job-action .secondary{min-width:90px;text-align:center}
+		.details,.job-action .secondary,.dialog-actions .secondary{min-height:31px;padding:6px 10px;border-radius:7px;font-size:10px;font-weight:600;transition:transform .16s,background .16s,border-color .16s,box-shadow .16s}
+		.details{background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 3px 8px #2878e526}
+		.details:hover{background:linear-gradient(135deg,#347fe3,#1762c1);box-shadow:0 5px 12px #2878e533;transform:translateY(-1px)}
+		.job-action .secondary,.dialog-actions .secondary{border-color:#e2e8ee;color:#4f5d69}
+		.job-action .secondary:hover,.dialog-actions .secondary:hover{border-color:#bad3f3;background:#f4f8ff}
+		.job-action .secondary[aria-pressed=true],.dialog-actions .secondary[aria-pressed=true]{border-color:#b6d2f5;background:#eef5ff;color:#1768cf}
+		.empty{border-color:#dbe4eb;border-radius:11px;background:#fff;box-shadow:0 5px 18px #172a3d07}
+		.tips{margin-top:16px;padding:14px 16px;border:1px solid #dfeafa;border-left:3px solid var(--blue);border-radius:0 10px 10px 0;background:linear-gradient(100deg,#eff6ff,#f8fbff);color:#53677b}
+		.tips strong{margin-bottom:2px;color:#25496f}
+		dialog{border-radius:15px;box-shadow:0 24px 80px #06142655}
+		dialog::backdrop{background:#101820a6;backdrop-filter:blur(3px)}
+		.dialog-content{padding:25px}
+		.dialog-top h2{font-size:20px;line-height:1.5}
+		.dialog-close{flex:none;width:34px;height:34px;border-color:#e5eaf0;border-radius:10px;color:#53616e;transition:background .16s}
+		.dialog-close:hover{background:#f2f5f8}
+		.dialog-company{margin:4px 0 16px;font-weight:500}
+		.promo-dialog{width:min(560px,calc(100% - 28px));overflow:visible;background:#fff}
+		.promo-dialog::backdrop{background:#101820a8;backdrop-filter:blur(4px)}
+		.promo-content{position:relative;overflow:hidden;padding:38px;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f7faff 65%,#eef5ff 100%)}
+		.promo-content:before{position:absolute;top:-105px;right:-65px;width:250px;height:250px;border:1px solid #2878e51a;border-radius:50%;box-shadow:0 0 0 24px #2878e508,0 0 0 52px #2878e505;content:""}
+		.promo-content:after{position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#2878e5,#52b788);content:""}
+		.promo-content>*{position:relative;z-index:1}
+		.promo-close{position:absolute;top:17px;right:17px;z-index:2;width:34px;height:34px;border:1px solid #e0e8f0;border-radius:10px;background:#ffffffc9;color:#53616e;font-size:19px;cursor:pointer}
+		.promo-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dce8f4;border-radius:30px;background:#fff;color:#4275ad;font:700 9px Manrope,sans-serif;letter-spacing:1.3px}
+		.promo-badge:before{width:7px;height:7px;border-radius:50%;background:#52b788;box-shadow:0 0 0 4px #52b78820;content:""}
+		.promo-content h2{max-width:390px;margin:19px 0 9px;color:#172431;font-size:clamp(25px,5vw,34px);font-weight:600;line-height:1.4}
+		.promo-content h2 span{color:var(--blue)}
+		.promo-description{max-width:420px;margin:0;color:#687987;font-size:12px;line-height:1.9}
+		.promo-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+		.promo-actions a{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #dce5ed;border-radius:9px;background:#fff;color:#415466;text-decoration:none;font-size:11px;font-weight:600;transition:transform .18s,box-shadow .18s,background .18s}
+		.promo-actions a:hover{transform:translateY(-1px);box-shadow:0 5px 14px #172a3d12}
+		.promo-actions a.primary{border:0;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 5px 13px #2878e52b;color:#fff}
+		.promo-actions a.primary:hover{box-shadow:0 8px 17px #2878e540}
+		.promo-note{margin:17px 0 0;color:#8794a0;font-size:9px}
+		.chat-launcher{right:24px;bottom:24px;padding:13px 17px;border-radius:30px;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 9px 26px #1767d34a;transition:transform .18s,box-shadow .18s}
+		.chat-launcher:hover{background:linear-gradient(135deg,#347fe3,#1762c1);box-shadow:0 12px 30px #1767d35c;transform:translateY(-2px)}
+		.chat-widget{right:24px;bottom:86px;border-color:#e2e9ef;border-radius:15px;box-shadow:0 18px 55px #10182035}
+		.chat-header{background:linear-gradient(110deg,#142b43,#1f4569)}
+		.chat-avatar{border:1px solid #ffffff30;box-shadow:0 3px 9px #0e223b50}
+		.chat-form input{border-radius:9px}
+		.chat-form button{border-radius:8px}
+		button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+		@media(max-width:760px){.topbar-inner{min-height:68px}.filters-panel{position:static}.jobs-layout{grid-template-columns:205px minmax(0,1fr)}.job-card{grid-template-columns:42px minmax(0,1fr) auto;gap:10px}.company-mark{width:42px;height:42px}}
+		@media(max-width:600px){main{width:calc(100% - 28px);padding-top:18px}.topbar-inner{width:calc(100% - 28px)}.hero{min-height:0;padding:25px 18px 56px;border-radius:15px}.hero:after{inset:0;opacity:.85}.hero:before{right:-210px;bottom:-280px}.hero-slideshow{inset:0}.hero-slide-controls{right:10px;bottom:10px}.hero h1{font-size:clamp(29px,8.2vw,37px)}.hero p{max-width:36ch;font-size:14px}.searchbar{gap:2px;padding:6px;border-radius:11px}.search-field{padding:1px 5px}.search-button{border-radius:8px}.section{margin-top:28px}.section-head{align-items:flex-start}.section-head h2,.jobs-heading h2{font-size:18px}.category-grid{gap:8px}.category-card{min-height:112px;padding:12px;border-radius:11px}.category-icon{width:33px;height:33px}.jobs-section{margin-top:30px}.jobs-heading{align-items:flex-start}.jobs-heading h2{font-size:19px}.jobs-layout{gap:11px}.filters-panel{border-radius:11px}.job-card{grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:12px;border-radius:11px}.company-mark{width:38px;height:38px;border-radius:9px}.job-card h3{font-size:12px}.job-meta{font-size:9px}.tag{padding:4px 6px;font-size:8px}.details,.job-action .secondary{min-height:30px;padding:6px 8px}.chat-launcher{right:14px;bottom:14px}.chat-widget{right:14px;bottom:72px;height:min(500px,calc(100dvh - 88px))}}
+		@media(max-width:480px){.promo-content{padding:32px 23px 25px;border-radius:15px}.promo-close{top:12px;right:12px}.promo-content h2{max-width:290px;margin-top:17px}.promo-actions{display:grid}.promo-actions a{width:100%}}
+		@media(max-width:600px){.job-meta span{white-space:normal;overflow-wrap:anywhere}}
+		@media(max-width:380px){.hero{padding:22px 15px}.hero h1{font-size:26px}.nav{justify-content:flex-start;gap:3px}.nav a{padding:7px 6px;font-size:9px}.nav .post{padding:6px}.nav .account-chip{gap:5px;max-width:125px;padding:3px 6px 3px 3px}.account-avatar{width:30px;height:30px}.account-details small{display:none}.job-card{grid-template-columns:32px minmax(0,1fr) auto;gap:7px;padding:10px}.company-mark{width:32px;height:32px;font-size:11px}.job-action{gap:5px}.details,.job-action .secondary{padding:5px 6px;font-size:9px}}
+		dialog{max-height:calc(100dvh - 32px)}
+		.promo-dialog{overflow-x:hidden;overflow-y:auto}
+		@media(max-width:760px){.jobs-layout{grid-template-columns:minmax(0,1fr)}.filters-panel{position:static}}
+		@media(max-width:600px){.job-card{grid-template-columns:38px minmax(0,1fr);align-items:start}.job-action{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:7px}.job-action .details,.job-action .secondary{width:100%;min-width:0;padding:5px 3px;text-align:center;white-space:nowrap}.job-meta span{white-space:normal;overflow-wrap:anywhere}}
+		@media(max-width:380px){.job-card{grid-template-columns:32px minmax(0,1fr)}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="brand" href="#top"><span class="brand-mark">N</span><span>NEXTSTEP<small>FIND WORK THAT MOVES YOU</small></span></a>
+			<nav class="nav" aria-label="เมนูหลัก">
+				<a href="companies.html">บริษัทที่เปิดรับ</a>
+				<a href="#categories">หมวดหมู่งาน</a>
+				<a href="#jobs">ค้นหางาน</a>
+				<a class="account-chip" id="account-chip" href="my-profile.html" aria-label="โปรไฟล์ผู้ใช้งาน" hidden>
+					<span class="account-avatar" id="account-avatar" aria-hidden="true">?</span>
+					<span class="account-details"><strong id="account-name"></strong><small id="account-role"></small></span>
+				</a>
+				<a id="login-link" href="past5.html">เข้าสู่ระบบ</a>
+				<a class="post" href="past%202.html">ติดต่อเรา</a>
+				<button class="theme-toggle" id="theme-toggle" type="button" aria-label="เปิดโหมดมืด" aria-pressed="false">☾ โหมดมืด</button>
+			</nav>
+		</div>
+	</header>
+	<main id="top">
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero-slideshow" id="hero-slideshow" role="group" aria-label="ภาพบรรยากาศการทำงาน">
+				<img class="hero-slide is-active" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="">
+				<img class="hero-slide" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="">
+				<img class="hero-slide" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="">
+				<img class="hero-slide" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="">
+			</div>
+			<div class="hero-slide-controls" aria-label="ควบคุมภาพ">
+				<button type="button" data-hero-prev aria-label="ภาพก่อนหน้า">‹</button>
+				<div class="hero-slide-dots">
+					<button class="hero-slide-dot" type="button" data-hero-slide="0" aria-label="แสดงภาพที่ 1" aria-current="true"></button>
+					<button class="hero-slide-dot" type="button" data-hero-slide="1" aria-label="แสดงภาพที่ 2"></button>
+					<button class="hero-slide-dot" type="button" data-hero-slide="2" aria-label="แสดงภาพที่ 3"></button>
+					<button class="hero-slide-dot" type="button" data-hero-slide="3" aria-label="แสดงภาพที่ 4"></button>
+				</div>
+				<button type="button" data-hero-next aria-label="ภาพถัดไป">›</button>
+			</div>
+			<div class="hero-content">
+				<div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+				<h1 id="hero-title">ค้นหางานในหนองบัวลำภู</h1>
+				<p>ค้นพบโอกาสใกล้บ้าน เลือกงานให้เหมาะกับทักษะและชีวิตที่คุณต้องการ</p>
+				<div class="location-pill"><span aria-hidden="true">⌖</span> จังหวัดหนองบัวลำภู</div>
+				<form class="searchbar" id="search-form" role="search">
+					<label class="search-field"><span aria-hidden="true">⌕</span><input id="keyword" type="search" placeholder="ตำแหน่งงาน บริษัท หรือคำค้น" aria-label="ค้นหาตำแหน่งงานหรือบริษัท"></label>
+					<label class="search-field"><span aria-hidden="true">⌖</span><input id="location" type="search" placeholder="อำเภอหรือพื้นที่ทำงาน" aria-label="ค้นหาอำเภอหรือพื้นที่ทำงาน"></label>
+					<button class="search-button" type="submit">ค้นหางาน</button>
+				</form>
+			</div>
+		</section>
+		<section class="section" id="categories" aria-labelledby="category-title">
+			<div class="section-head"><div><h2 id="category-title">ค้นหาตามสายงาน</h2><p>เลือกหมวดหมู่เพื่อดูตำแหน่งที่เกี่ยวข้องในพื้นที่</p></div><a class="section-link" href="past%201.html">ดูทุกประเภทงาน ↗</a></div>
+			<div class="category-grid" id="category-grid"></div>
+		</section>
+		<section class="jobs-section" id="jobs" aria-labelledby="jobs-title">
+			<div class="jobs-heading"><div><h2 id="jobs-title">ตำแหน่งงานแนะนำ</h2><p id="results-summary" aria-live="polite">งานในจังหวัดหนองบัวลำภู</p></div><span class="result-count" id="result-count" aria-live="polite"></span></div>
+			<div class="jobs-layout">
+				<aside class="filters-panel" aria-label="ตัวกรองตำแหน่งงาน">
+					<div class="filters-title"><h3>กรองผลลัพธ์</h3><button class="clear-filters" id="clear-filters" type="button">ล้างตัวกรอง</button></div>
+					<div class="filter-group"><h4>ประเภทงาน</h4><label class="filter-option"><input type="checkbox" name="type" value="fulltime"> งานประจำ</label><label class="filter-option"><input type="checkbox" name="type" value="parttime"> งานพาร์ทไทม์</label><label class="filter-option"><input type="checkbox" name="type" value="contract"> สัญญาจ้าง/รายวัน</label></div>
+					<div class="filter-group"><h4>พื้นที่ทำงาน</h4><select class="district-select" id="district-filter" aria-label="กรองตามอำเภอ"><option value="">ทุกอำเภอ</option><option value="เมืองหนองบัวลำภู">เมืองหนองบัวลำภู</option><option value="นากลาง">นากลาง</option><option value="ศรีบุญเรือง">ศรีบุญเรือง</option><option value="โนนสัง">โนนสัง</option><option value="สุวรรณคูหา">สุวรรณคูหา</option><option value="นาวัง">นาวัง</option></select></div>
+					<div class="filter-group"><h4>วุฒิการศึกษา</h4><select class="district-select" id="education-filter" aria-label="กรองตามวุฒิการศึกษา"><option value="">ทุกวุฒิการศึกษา</option><option value="unspecified">ไม่ระบุวุฒิที่แนะนำ</option><option value="middle">ม.ต้นหรือต่ำกว่า</option><option value="high">ม.ปลาย / ปวช.</option><option value="diploma">ปวส. / อนุปริญญา</option><option value="bachelor">ปริญญาตรี</option><option value="graduate">ปริญญาโทขึ้นไป</option></select><p class="filter-hint">วุฒิที่แนะนำเป็นข้อมูลประมาณการ</p></div>
+					<div class="filter-group"><h4>เงินเดือนต่อเดือน</h4><select class="district-select" id="salary-filter" aria-label="กรองตามเงินเดือนต่อเดือน"><option value="">ทุกช่วงเงินเดือน</option><option value="unspecified">ไม่ระบุเงินเดือนต่อเดือน</option><option value="0-9999">ต่ำกว่า 10,000 บาท</option><option value="10000-14999">10,000–14,999 บาท</option><option value="15000-19999">15,000–19,999 บาท</option><option value="20000-29999">20,000–29,999 บาท</option><option value="30000-">30,000 บาทขึ้นไป</option></select><p class="filter-hint">เงินเดือนเป็นค่าประมาณเพื่อใช้เป็นตัวอย่าง</p></div>
+					<div class="filter-group"><h4>หมวดหมู่งาน</h4><label class="filter-option"><input type="checkbox" name="category" value="agri"> เกษตรและแปรรูป</label><label class="filter-option"><input type="checkbox" name="category" value="retail"> ค้าปลีกและบริการ</label><label class="filter-option"><input type="checkbox" name="category" value="trade"> ช่างและก่อสร้าง</label><label class="filter-option"><input type="checkbox" name="category" value="transport"> ขนส่งและโลจิสติกส์</label><label class="filter-option"><input type="checkbox" name="category" value="office"> สำนักงานและธุรการ</label><label class="filter-option"><input type="checkbox" name="category" value="health"> สุขภาพและการศึกษา</label></div>
+				</aside>
+				<div class="job-list" id="job-list" aria-live="polite"></div>
+			</div>
+			<div class="tips"><strong>ค้นหาโอกาสใกล้บ้าน</strong>พิมพ์ชื่อตำแหน่งหรืออำเภอ เลือกสายงาน และปรับตัวกรองเพื่อค้นหางานที่ตรงกับคุณ</div>
+		</section>
+	</main>
+	<footer>NEXTSTEP · โอกาสใหม่ เริ่มต้นได้ทุกวัน · หนองบัวลำภู</footer>
+	<dialog id="job-dialog"><div class="dialog-content" id="dialog-content"></div></dialog>
+	<dialog class="promo-dialog" id="welcome-promo" aria-labelledby="promo-title">
+		<div class="promo-content">
+			<button class="promo-close" type="button" aria-label="ปิดหน้าต่างโปรโมชัน">×</button>
+			<div class="promo-badge">WELCOME TO NEXTSTEP</div>
+			<h2 id="promo-title">โอกาสใหม่<br><span>เริ่มต้นใกล้บ้านคุณ</span></h2>
+			<p class="promo-description">ค้นหางานในจังหวัดหนองบัวลำภู เลือกตำแหน่งที่เหมาะกับคุณ แล้วบันทึกงานที่สนใจไว้ติดตามได้ง่าย ๆ</p>
+			<div class="promo-actions">
+				<a class="primary" href="past5.html">สมัครสมาชิก / เข้าสู่ระบบ</a>
+				<a href="#jobs">ดูตำแหน่งงาน</a>
+			</div>
+			<p class="promo-note">NEXTSTEP · แพลตฟอร์มค้นหางานในพื้นที่</p>
+		</div>
+	</dialog>
+	<button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="job-chat"><span aria-hidden="true">✦</span> ถามผู้ช่วยหางาน</button>
+	<section class="chat-widget" id="job-chat" aria-label="แชตบอตช่วยค้นหางาน" hidden>
+		<header class="chat-header">
+			<div class="chat-heading"><span class="chat-avatar" aria-hidden="true">N</span><span><strong>ผู้ช่วยหางาน NEXTSTEP</strong><small>ตอบจากรายการงานในเว็บไซต์</small></span></div>
+			<button class="chat-close" id="chat-close" type="button" aria-label="ปิดแชต">×</button>
+		</header>
+		<div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+			<div class="chat-message bot">สวัสดีค่ะ ช่วยค้นหางานในหนองบัวลำภูได้ ลองถามชื่อตำแหน่ง หมวดหมู่ หรืออำเภอได้เลยค่ะ</div>
+		</div>
+		<div>
+			<div class="chat-suggestions" aria-label="ตัวอย่างคำถาม">
+				<button type="button" data-question="มีงานอะไรบ้าง">มีงานอะไรบ้าง</button>
+				<button type="button" data-question="มีงานในอำเภอเมืองไหม">งานอำเภอเมือง</button>
+				<button type="button" data-question="มีงานบัญชีไหม">งานบัญชี</button>
+			</div>
+			<form class="chat-form" id="chat-form">
+				<input id="chat-input" type="text" maxlength="240" autocomplete="off" placeholder="พิมพ์คำถามเกี่ยวกับงาน..." aria-label="พิมพ์คำถามเกี่ยวกับงาน" required>
+				<button type="submit">ส่ง</button>
+			</form>
+		</div>
+	</section>
+	<script>
+		const categories=[
+			{id:"agri",name:"เกษตรและแปรรูป",description:"เกษตรกรรม · อาหาร · ควบคุมคุณภาพ",icon:"✳"},
+			{id:"retail",name:"ค้าปลีกและบริการ",description:"ร้านค้า · ที่พัก · บริการลูกค้า",icon:"▣"},
+			{id:"trade",name:"ช่างและก่อสร้าง",description:"ช่างไฟ · ซ่อมบำรุง · ก่อสร้าง",icon:"⚒"},
+			{id:"transport",name:"ขนส่งและโลจิสติกส์",description:"ขับรถ · คลังสินค้า · จัดส่ง",icon:"➜"},
+			{id:"office",name:"สำนักงานและธุรการ",description:"ประสานงาน · บัญชี · เอกสาร",icon:"▤"},
+			{id:"health",name:"สุขภาพและการศึกษา",description:"คลินิก · ดูแลผู้คน · การศึกษา",icon:"+"}
+		];
+		const jobs=[
+			{id:"nb01",title:"เจ้าหน้าที่ควบคุมคุณภาพผลผลิต",company:"กลุ่มแปรรูปผลผลิตชุมชน",category:"agri",district:"ศรีบุญเรือง",location:"อำเภอศรีบุญเรือง",type:"fulltime",salary:"ประมาณ 12,000–15,000 บาท/เดือน (ประมาณการ)",educationLevel:"high",description:"ตรวจสอบคุณภาพวัตถุดิบและผลิตภัณฑ์ ดูแลบันทึกการผลิต และประสานงานกับทีมแปรรูป",requirements:["ละเอียดรอบคอบและรับผิดชอบ","ใช้คอมพิวเตอร์พื้นฐานได้","ยินดีรับผู้เริ่มต้นทำงาน"]},
+			{id:"nb02",title:"พนักงานคัดบรรจุผลผลิต",company:"ศูนย์รวบรวมสินค้าเกษตร",category:"agri",district:"นากลาง",location:"อำเภอนากลาง",type:"contract",salary:"ประมาณ 9,000–12,000 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"คัดแยก ชั่งน้ำหนัก และบรรจุผลผลิตตามมาตรฐานของศูนย์",requirements:["ทำงานเป็นทีมได้","พร้อมทำงานตามรอบการผลิต","มีความรับผิดชอบ"]},
+			{id:"nb03",title:"พนักงานขายหน้าร้าน",company:"ร้านค้าปลีกในชุมชน",category:"retail",district:"เมืองหนองบัวลำภู",location:"อำเภอเมืองหนองบัวลำภู",type:"fulltime",salary:"ประมาณ 10,000–13,000 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"ให้บริการลูกค้า ดูแลสินค้าและความเรียบร้อยภายในร้าน พร้อมช่วยงานประจำวัน",requirements:["มีใจรักงานบริการ","สื่อสารสุภาพและทำงานเป็นกะได้","ยินดีรับผู้ไม่มีประสบการณ์"]},
+			{id:"nb04",title:"พนักงานบริการลูกค้า",company:"ธุรกิจบริการในพื้นที่",category:"retail",district:"โนนสัง",location:"อำเภอโนนสัง",type:"parttime",salary:"ประมาณ 8,000–12,000 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"ให้ข้อมูลลูกค้า รับเรื่องประสานงาน และดูแลประสบการณ์การใช้บริการ",requirements:["สื่อสารชัดเจนและใจเย็น","ใช้โทรศัพท์และแอปสื่อสารได้","ทำงานเป็นทีมได้"]},
+			{id:"nb05",title:"ช่างไฟฟ้าประจำอาคาร",company:"ทีมช่างและซ่อมบำรุง",category:"trade",district:"เมืองหนองบัวลำภู",location:"อำเภอเมืองหนองบัวลำภู",type:"fulltime",salary:"ประมาณ 15,000–20,000 บาท/เดือน (ประมาณการ)",educationLevel:"diploma",description:"ตรวจสอบระบบไฟฟ้าและอุปกรณ์ภายในอาคาร วางแผนบำรุงรักษาและแก้ไขงานซ่อม",requirements:["มีความรู้พื้นฐานงานไฟฟ้า","คำนึงถึงความปลอดภัยในการทำงาน","หากมีประสบการณ์จะพิจารณาเป็นพิเศษ"]},
+			{id:"nb06",title:"ผู้ช่วยช่างก่อสร้าง",company:"ผู้รับเหมางานก่อสร้างในพื้นที่",category:"trade",district:"นาวัง",location:"อำเภอนาวัง",type:"contract",salary:"ประมาณ 10,000–14,000 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"ช่วยเตรียมวัสดุและเครื่องมือ สนับสนุนงานก่อสร้างและดูแลพื้นที่ปฏิบัติงาน",requirements:["พร้อมเรียนรู้งานหน้างาน","ทำงานกลางแจ้งได้","ปฏิบัติตามกฎความปลอดภัย"]},
+			{id:"nb07",title:"พนักงานขับรถส่งสินค้า",company:"ผู้ให้บริการขนส่งท้องถิ่น",category:"transport",district:"เมืองหนองบัวลำภู",location:"อำเภอเมืองหนองบัวลำภู",type:"fulltime",salary:"ประมาณ 12,000–18,000 บาท/เดือน (ประมาณการ)",educationLevel:"high",description:"จัดส่งสินค้าในจังหวัดและพื้นที่ใกล้เคียง ตรวจสอบเอกสารและดูแลรถส่งสินค้า",requirements:["มีใบอนุญาตขับขี่ที่เหมาะสม","รู้จักเส้นทางในจังหวัดจะพิจารณาเป็นพิเศษ","มีความรับผิดชอบต่อสินค้า"]},
+			{id:"nb08",title:"พนักงานคลังสินค้า",company:"ศูนย์กระจายสินค้าในจังหวัด",category:"transport",district:"ศรีบุญเรือง",location:"อำเภอศรีบุญเรือง",type:"contract",salary:"ประมาณ 10,000–14,000 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"รับเข้า จัดเก็บ และตรวจนับสินค้า พร้อมเตรียมรายการสำหรับจัดส่ง",requirements:["ยกและเคลื่อนย้ายสินค้าได้","ใช้เครื่องสแกนหรือมือถือได้","ทำงานเป็นกะได้"]},
+			{id:"nb09",title:"เจ้าหน้าที่ธุรการ",company:"สำนักงานธุรกิจท้องถิ่น",category:"office",district:"เมืองหนองบัวลำภู",location:"อำเภอเมืองหนองบัวลำภู",type:"fulltime",salary:"ประมาณ 12,000–16,000 บาท/เดือน (ประมาณการ)",educationLevel:"high",description:"จัดเตรียมเอกสาร บันทึกข้อมูล ประสานงานนัดหมาย และสนับสนุนงานสำนักงาน",requirements:["ใช้โปรแกรมสำนักงานพื้นฐานได้","จัดลำดับงานและสื่อสารได้ดี","ละเอียดรอบคอบ"]},
+			{id:"nb10",title:"ผู้ช่วยบัญชี",company:"สำนักงานบัญชีในพื้นที่",category:"office",district:"สุวรรณคูหา",location:"อำเภอสุวรรณคูหา",type:"fulltime",salary:"ประมาณ 13,000–17,000 บาท/เดือน (ประมาณการ)",educationLevel:"diploma",description:"ช่วยรวบรวมเอกสารทางบัญชี บันทึกรายการเบื้องต้น และจัดเก็บเอกสารลูกค้า",requirements:["มีพื้นฐานบัญชีหรือการเงิน","ใช้สเปรดชีตได้","ยินดีรับนักศึกษาจบใหม่"]},
+			{id:"nb11",title:"เจ้าหน้าที่ประสานงานคลินิก",company:"คลินิกชุมชน",category:"health",district:"เมืองหนองบัวลำภู",location:"อำเภอเมืองหนองบัวลำภู",type:"fulltime",salary:"ประมาณ 12,000–16,000 บาท/เดือน (ประมาณการ)",educationLevel:"high",description:"ต้อนรับผู้ใช้บริการ ประสานงานนัดหมาย และดูแลเอกสารเบื้องต้นของคลินิก",requirements:["มีใจรักงานบริการและดูแลผู้คน","สื่อสารสุภาพและรักษาความลับ","ใช้คอมพิวเตอร์พื้นฐานได้"]},
+			{id:"nb12",title:"ผู้ช่วยงานการศึกษา",company:"ศูนย์การเรียนรู้ชุมชน",category:"health",district:"นากลาง",location:"อำเภอนากลาง",type:"parttime",salary:"ประมาณ 8,000–12,000 บาท/เดือน (ประมาณการ)",educationLevel:"high",description:"ช่วยเตรียมกิจกรรมการเรียนรู้ ดูแลสื่อและอุปกรณ์ พร้อมสนับสนุนผู้สอน",requirements:["สนใจงานด้านการศึกษา","สื่อสารและทำงานร่วมกับผู้อื่นได้","มีความรับผิดชอบและใจเย็น"]},
+			{id:"nb13",title:"ผู้ช่วยจัดเตรียมอาหาร",company:"ร้านอาหารชุมชน",category:"retail",district:"เมืองหนองบัวลำภู",location:"อำเภอเมืองหนองบัวลำภู",type:"parttime",salary:"ประมาณ 7,500–9,000 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"ช่วยเตรียมวัตถุดิบ จัดพื้นที่ครัว และดูแลความสะอาดตามมาตรฐานของร้าน",requirements:["รักษาความสะอาดและสุขอนามัย","ทำงานเป็นทีมได้","พร้อมทำงานเป็นกะ"]},
+			{id:"nb14",title:"พนักงานช่วยคัดแยกผลผลิต",company:"กลุ่มเกษตรชุมชน",category:"agri",district:"นากลาง",location:"อำเภอนากลาง",type:"parttime",salary:"ประมาณ 8,000–9,500 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"ช่วยคัดแยกและจัดเรียงผลผลิต เตรียมสินค้าเพื่อส่งต่อให้ศูนย์รวบรวม",requirements:["ทำงานละเอียดรอบคอบ","ทำงานร่วมกับผู้อื่นได้","พร้อมเรียนรู้งาน"]},
+			{id:"nb15",title:"ผู้ช่วยดูแลความสะอาดสถานที่",company:"ศูนย์บริการชุมชน",category:"health",district:"ศรีบุญเรือง",location:"อำเภอศรีบุญเรือง",type:"parttime",salary:"ประมาณ 8,500–9,800 บาท/เดือน (ประมาณการ)",educationLevel:"middle",description:"ดูแลความสะอาดพื้นที่ให้บริการ จัดเตรียมอุปกรณ์ และแจ้งรายการที่ต้องเติม",requirements:["รับผิดชอบและตรงต่อเวลา","ใส่ใจความสะอาด","ทำงานตามรายการตรวจสอบได้"]}
+		];
+		const heroSlideshow=document.querySelector("#hero-slideshow");
+		const hero=document.querySelector(".hero");
+		const heroSlideControls=hero.querySelector(".hero-slide-controls");
+		const heroSlides=Array.from(heroSlideshow.querySelectorAll(".hero-slide"));
+		const heroSlideDots=Array.from(heroSlideControls.querySelectorAll("[data-hero-slide]"));
+		let activeHeroSlide=0;
+		let heroSlideTimer;
+		function showHeroSlide(index){
+			activeHeroSlide=(index+heroSlides.length)%heroSlides.length;
+			heroSlides.forEach((slide,slideIndex)=>slide.classList.toggle("is-active",slideIndex===activeHeroSlide));
+			heroSlideDots.forEach((dot,dotIndex)=>{
+				if(dotIndex===activeHeroSlide)dot.setAttribute("aria-current","true");
+				else dot.removeAttribute("aria-current");
+			});
+		}
+		function stopHeroSlideTimer(){clearInterval(heroSlideTimer);}
+		function startHeroSlideTimer(){
+			stopHeroSlideTimer();
+			if(document.hidden||window.matchMedia("(prefers-reduced-motion: reduce)").matches||hero.matches(":hover")||hero.contains(document.activeElement))return;
+			heroSlideTimer=setInterval(()=>showHeroSlide(activeHeroSlide+1),5000);
+		}
+		heroSlideControls.querySelector("[data-hero-prev]").addEventListener("click",()=>{showHeroSlide(activeHeroSlide-1);startHeroSlideTimer();});
+		heroSlideControls.querySelector("[data-hero-next]").addEventListener("click",()=>{showHeroSlide(activeHeroSlide+1);startHeroSlideTimer();});
+		heroSlideDots.forEach((dot,index)=>dot.addEventListener("click",()=>{showHeroSlide(index);startHeroSlideTimer();}));
+		hero.addEventListener("mouseenter",stopHeroSlideTimer);
+		hero.addEventListener("mouseleave",startHeroSlideTimer);
+		hero.addEventListener("focusin",stopHeroSlideTimer);
+		hero.addEventListener("focusout",event=>{if(!hero.contains(event.relatedTarget))startHeroSlideTimer();});
+		document.addEventListener("visibilitychange",startHeroSlideTimer);
+		startHeroSlideTimer();
+		const typeNames={fulltime:"งานประจำ",parttime:"พาร์ทไทม์",contract:"สัญญาจ้าง/รายวัน"};
+		const educationNames={middle:"ม.ต้นหรือต่ำกว่า",high:"ม.ปลาย / ปวช.",diploma:"ปวส. / อนุปริญญา",bachelor:"ปริญญาตรี",graduate:"ปริญญาโทขึ้นไป"};
+		const TRACKER_KEY="nextstep_job_tracker_v1";
+		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
+		const apiBase=`http://${apiHost}:8765`;
+		const selectedCategories=new Set();
+		const categoryGrid=document.querySelector("#category-grid");
+		const jobList=document.querySelector("#job-list");
+		async function updateAccountIndicator(){
+			const chip=document.querySelector("#account-chip");
+			const loginLink=document.querySelector("#login-link");
+			try{
+				const response=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+				const session=await response.json();
+				if(!response.ok)throw new Error(session.error||"ตรวจสอบบัญชีผู้ใช้ไม่สำเร็จ");
+				if(!session.authenticated){
+					chip.hidden=true;
+					loginLink.hidden=false;
+					return;
+				}
+				const name=String(session.name||session.email||"ผู้ใช้งาน").trim();
+				const avatar=document.querySelector("#account-avatar");
+				avatar.replaceChildren();
+				if(session.avatar){
+					const image=document.createElement("img");
+					image.src=session.avatar;
+					image.alt="";
+					avatar.append(image);
+				}else{
+					avatar.textContent=Array.from(name)[0]||"?";
+				}
+				document.querySelector("#account-name").textContent=name;
+				document.querySelector("#account-role").textContent=session.isAdmin?"ผู้ดูแลระบบ":"ผู้ใช้งาน";
+				chip.href=session.isAdmin?"profile.html":"my-profile.html";
+				chip.setAttribute("aria-label",`${name} · ${session.isAdmin?"ผู้ดูแลระบบ":"ผู้ใช้งาน"} · เปิดโปรไฟล์`);
+				chip.title=`เข้าสู่ระบบในชื่อ ${name}`;
+				chip.hidden=false;
+				loginLink.hidden=true;
+			}catch(error){
+				console.error("แสดงบัญชีผู้ใช้งานไม่สำเร็จ",error);
+			}
+		}
+		updateAccountIndicator();
+		window.addEventListener("focus",updateAccountIndicator);
+		function readTracker(){
+			try{
+				const value=JSON.parse(localStorage.getItem(TRACKER_KEY)||"{}");
+				return{applications:Array.isArray(value.applications)?value.applications:[],interests:Array.isArray(value.interests)?value.interests:[]};
+			}catch(error){
+				console.error("อ่านรายการงานที่ติดตามไม่สำเร็จ",error);
+				notify("ไม่สามารถอ่านรายการงานที่บันทึกไว้ได้",true);
+				return{applications:[],interests:[]};
+			}
+		}
+		function notify(message,isError=false){
+			let toast=document.querySelector("#job-toast");
+			if(!toast){toast=document.createElement("div");toast.id="job-toast";toast.className="toast";document.body.append(toast);}
+			toast.classList.toggle("toast--error",isError);
+			toast.setAttribute("role",isError?"alert":"status");
+			toast.setAttribute("aria-live",isError?"assertive":"polite");
+			toast.setAttribute("aria-atomic","true");
+			toast.textContent=message;
+			clearTimeout(notify.timer);
+			notify.timer=setTimeout(()=>toast.remove(),3000);
+		}
+		async function updateTracker(job,listName){
+			const tracker=readTracker(),key=`index:${job.id}`;
+			const alreadySaved=tracker[listName].some(item=>item.key===key);
+			try{
+				const sessionResponse=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+				const session=await sessionResponse.json();
+				if(!session.authenticated){location.assign("past5.html");return;}
+				const recordsResponse=await fetch(`${apiBase}/api/job-records`,{credentials:"include"});
+				const records=await recordsResponse.json();
+				if(!recordsResponse.ok)throw new Error(records.error||"โหลดรายการงานไม่สำเร็จ");
+				const recordType=listName==="applications"?"application":"interest";
+				const existing=records.find(item=>item.jobId===job.id&&item.recordType===recordType);
+				if(listName==="interests"&&existing){
+					const removeResponse=await fetch(`${apiBase}/api/job-records/${existing.id}`,{method:"DELETE",credentials:"include"});
+					if(!removeResponse.ok)throw new Error("นำงานออกจากรายการไม่สำเร็จ");
+					tracker.interests=tracker.interests.filter(item=>item.key!==key);
+				}else if(existing&&listName==="applications"){
+					location.assign("my-profile.html#dashboard-title");return;
+				}else{
+					const saveResponse=await fetch(`${apiBase}/api/job-records`,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({jobId:job.id,recordType})});
+					const result=await saveResponse.json();
+					if(!saveResponse.ok)throw new Error(result.error||"บันทึกรายการงานไม่สำเร็จ");
+					const record={key,source:"index",id:job.id,title:job.title,company:job.company,location:job.location,salary:job.salary,addedAt:new Date().toISOString(),status:listName==="applications"?"รอแนบเอกสาร":"สนใจงาน"};
+					tracker[listName]=[record,...tracker[listName].filter(item=>item.key!==key)];
+				}
+			}catch(error){notify(error.message,true);return;}
+			try{localStorage.setItem(TRACKER_KEY,JSON.stringify(tracker));}
+			catch(error){console.error("บันทึกรายการงานไม่สำเร็จ",error);notify("บันทึกรายการไม่ได้ พื้นที่จัดเก็บในเบราว์เซอร์อาจไม่เพียงพอ",true);return;}
+			renderJobs();
+			if(document.querySelector("#job-dialog").open)showDetails(job);
+			if(listName==="applications"){location.assign("my-profile.html#dashboard-title");return;}
+			notify(alreadySaved?"นำงานออกจากรายการที่สนใจแล้ว":"บันทึกงานที่สนใจแล้ว");
+		}
+		async function syncAccountTracker(){
+			try{
+				const sessionResponse=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+				const session=await sessionResponse.json();
+				if(!session.authenticated)return;
+				const response=await fetch(`${apiBase}/api/job-records`,{credentials:"include"});
+				const records=await response.json();
+				if(!response.ok)throw new Error(records.error||"โหลดรายการงานไม่สำเร็จ");
+				const tracker={applications:[],interests:[]};
+				for(const record of records){
+					const listName=record.recordType==="application"?"applications":"interests";
+					tracker[listName].push({key:`${record.source}:${record.jobId}`,source:record.source,id:record.jobId,title:record.title,company:record.company,location:record.location,salary:record.salary,addedAt:record.createdAt,status:record.status});
+				}
+				localStorage.setItem(TRACKER_KEY,JSON.stringify(tracker));renderJobs();
+			}catch(error){console.error("โหลดรายการงานของบัญชีไม่สำเร็จ",error);notify(error.message,true);}
+		}
+		function renderCategories(){
+			categoryGrid.innerHTML=categories.map(item=>`
+				<button class="category-card" type="button" data-category="${item.id}" aria-pressed="${selectedCategories.has(item.id)}">
+					<span class="category-icon" aria-hidden="true">${item.icon}</span>
+					<strong>${item.name}</strong><small>${item.description}</small>
+				</button>`).join("");
+			document.querySelectorAll('input[name="category"]').forEach(input=>{
+				input.checked=selectedCategories.has(input.value);
+			});
+		}
+		function getEducationLevel(job){
+			const education=String(job.educationLevel||job.education||"");
+			if(Object.hasOwn(educationNames,education))return education;
+			const requirements=Array.isArray(job.requirements)?job.requirements.join(" "):"";
+			const text=`${education} ${requirements}`;
+			if(!text.trim())return null;
+			if(/ไม่จำกัดวุฒิ|ไม่จำกัดการศึกษา|ไม่กำหนดวุฒิ/.test(text))return "middle";
+			if(/ปริญญาเอก|ปริญญาโท|ป\.เอก|ป\.โท|บัณฑิตศึกษา/.test(text))return "graduate";
+			if(/ปริญญาตรี|ป\.ตรี|ปริญญาตรีขึ้นไป/.test(text))return "bachelor";
+			if(/ปวส|อนุปริญญา/.test(text))return "diploma";
+			if(/ปวช|มัธยมศึกษาตอนปลาย|มัธยมปลาย|ม\.ปลาย|ม\.6/.test(text))return "high";
+			if(/มัธยมศึกษาตอนต้น|มัธยมต้น|ม\.ต้น|ประถมศึกษา/.test(text))return "middle";
+			return null;
+		}
+		function getMonthlySalaryRange(job){
+			if(Number.isFinite(job.monthlySalary)&&job.monthlySalary>=0)return {minimum:job.monthlySalary,maximum:job.monthlySalary};
+			const salary=String(job.salary||"");
+			if(!/(ต่อเดือน|บาท\s*\/\s*เดือน|\/เดือน|monthly)/i.test(salary))return null;
+			const values=salary.match(/\d[\d,]*/g);
+			if(!values)return null;
+			const amounts=values.map(value=>Number(value.replace(/,/g,""))).filter(Number.isFinite);
+			if(!amounts.length)return null;
+			return {minimum:Math.min(...amounts),maximum:Math.max(...amounts)};
+		}
+		function matchesSalaryRange(job,range){
+			const salary=getMonthlySalaryRange(job);
+			if(range==="unspecified")return salary===null;
+			if(!range)return true;
+			if(salary===null)return false;
+			const [minimum,maximumText]=range.split("-");
+			const maximum=maximumText?Number(maximumText):Infinity;
+			return salary.maximum>=Number(minimum)&&salary.minimum<=maximum;
+		}
+		function getVisibleJobs(){
+			const keyword=document.querySelector("#keyword").value.trim().toLocaleLowerCase("th");
+			const location=document.querySelector("#location").value.trim().toLocaleLowerCase("th");
+			const district=document.querySelector("#district-filter").value;
+			const education=document.querySelector("#education-filter").value;
+			const salary=document.querySelector("#salary-filter").value;
+			const types=[...document.querySelectorAll('input[name="type"]:checked')].map(input=>input.value);
+			return jobs.filter(job=>{
+				const text=`${job.title} ${job.company} ${job.location} ${job.district} ${categories.find(item=>item.id===job.category).name}`.toLocaleLowerCase("th");
+				const jobEducation=getEducationLevel(job);
+				return (!keyword||text.includes(keyword))
+					&&(!location||`${job.location} ${job.district} หนองบัวลำภู`.toLocaleLowerCase("th").includes(location))
+					&&(!district||job.district===district)
+					&&(!types.length||types.includes(job.type))
+					&&(!education||(education==="unspecified"?jobEducation===null:jobEducation===education))
+					&&matchesSalaryRange(job,salary)
+					&&(!selectedCategories.size||selectedCategories.has(job.category));
+			});
+		}
+		function renderJobs(){
+			const visible=getVisibleJobs();
+			const tracker=readTracker();
+			document.querySelector("#result-count").textContent=`${visible.length} ตำแหน่ง`;
+			document.querySelector("#results-summary").textContent=visible.length
+				?`งานในจังหวัดหนองบัวลำภู · ${visible.length} ตำแหน่งที่ตรงกับการค้นหา`
+				:"ไม่พบงานที่ตรงกับตัวกรอง";
+			jobList.innerHTML=visible.length?visible.map(job=>`
+				<article class="job-card">
+					<div class="company-mark" aria-hidden="true">${job.company.slice(0,1)}</div>
+					<div class="job-main">
+						<div class="job-company">${job.company}</div>
+						<h3><button type="button" data-detail="${job.id}">${job.title}</button></h3>
+						<div class="job-meta"><span>⌖ ${job.location}</span><span>฿ ${job.salary}</span></div>
+						<div class="job-tags"><span class="tag">${typeNames[job.type]}</span><span class="tag">${categories.find(item=>item.id===job.category).name}</span><span class="tag">วุฒิแนะนำ: ${educationNames[job.educationLevel]}</span></div>
+					</div>
+					<div class="job-action"><button class="details" type="button" data-detail="${job.id}">ดูรายละเอียด</button><button class="secondary" type="button" data-interest="${job.id}" aria-pressed="${tracker.interests.some(item=>item.key===`index:${job.id}`)}">♡ สนใจ</button><button class="secondary" type="button" data-apply="${job.id}">สมัครงาน</button></div>
+				</article>`).join(""):'<div class="empty">ไม่พบตำแหน่งงานที่ตรงกับเงื่อนไข ลองเปลี่ยนคำค้นหาหรือตัวกรอง</div>';
+			jobList.querySelectorAll("[data-detail]").forEach(button=>button.addEventListener("click",()=>showDetails(jobs.find(job=>job.id===button.dataset.detail))));
+			jobList.querySelectorAll("[data-interest]").forEach(button=>button.addEventListener("click",()=>updateTracker(jobs.find(job=>job.id===button.dataset.interest),"interests")));
+			jobList.querySelectorAll("[data-apply]").forEach(button=>button.addEventListener("click",()=>updateTracker(jobs.find(job=>job.id===button.dataset.apply),"applications")));
+		}
+		function showDetails(job){
+			if(!job)return;
+			const dialog=document.querySelector("#job-dialog");
+			const category=categories.find(item=>item.id===job.category);
+			const tracker=readTracker();
+			const isInterested=tracker.interests.some(item=>item.key===`index:${job.id}`);
+			document.querySelector("#dialog-content").innerHTML=`
+				<div class="dialog-top"><div><h2>${job.title}</h2><div class="dialog-company">${job.company}</div></div><button class="dialog-close" type="button" aria-label="ปิด">×</button></div>
+				<div class="job-meta"><span>⌖ ${job.location}</span><span>฿ ${job.salary}</span><span>${typeNames[job.type]}</span><span>${category.name}</span></div>
+				<h3>รายละเอียดงาน</h3><p>${job.description}</p><h3>คุณสมบัติ</h3><ul>${job.requirements.map(text=>`<li>${text}</li>`).join("")}</ul>
+				<div class="dialog-actions"><button class="secondary" type="button" data-dialog-interest="${job.id}" aria-pressed="${isInterested}">${isInterested?"♥ สนใจแล้ว":"♡ สนใจงานนี้"}</button><button class="details" type="button" data-dialog-apply="${job.id}">สมัครงาน</button></div>`;
+			dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
+			if(dialog.open)dialog.close();
+			dialog.showModal();
+		}
+		document.querySelector("#job-dialog").addEventListener("click",event=>{
+			const button=event.target.closest("[data-dialog-interest],[data-dialog-apply]");
+			if(!button)return;
+			const job=jobs.find(item=>item.id===button.dataset.dialogInterest||item.id===button.dataset.dialogApply);
+			if(job)updateTracker(job,button.hasAttribute("data-dialog-apply")?"applications":"interests");
+		});
+		window.addEventListener("storage",event=>{if(event.key===TRACKER_KEY)renderJobs();});
+		const districtAliases=[
+			{value:"เมืองหนองบัวลำภู",terms:["อำเภอเมืองหนองบัวลำภู","เมืองหนองบัวลำภู","อำเภอเมือง","อ.เมือง","เมือง"]},
+			{value:"นากลาง",terms:["อำเภอนากลาง","อ.นากลาง","นากลาง"]},
+			{value:"ศรีบุญเรือง",terms:["อำเภอศรีบุญเรือง","อ.ศรีบุญเรือง","ศรีบุญเรือง"]},
+			{value:"โนนสัง",terms:["อำเภอโนนสัง","อ.โนนสัง","โนนสัง"]},
+			{value:"สุวรรณคูหา",terms:["อำเภอสุวรรณคูหา","อ.สุวรรณคูหา","สุวรรณคูหา"]},
+			{value:"นาวัง",terms:["อำเภอนาวัง","อ.นาวัง","นาวัง"]}
+		];
+		const categoryAliases={
+			agri:["เกษตร","เกษตรและแปรรูป","แปรรูป","ผลผลิต","ฟาร์ม"],
+			retail:["ค้าปลีก","บริการ","ขายหน้าร้าน","ร้านค้า","ลูกค้า"],
+			trade:["ช่าง","ช่างไฟ","ไฟฟ้า","ก่อสร้าง","ซ่อมบำรุง"],
+			transport:["ขนส่ง","โลจิสติกส์","คลังสินค้า","ขับรถ","ส่งสินค้า"],
+			office:["สำนักงาน","ธุรการ","บัญชี","การเงิน","เอกสาร"],
+			health:["สุขภาพ","การศึกษา","คลินิก","พยาบาล","ผู้ช่วยงานการศึกษา"]
+		};
+		const chatMessages=document.querySelector("#chat-messages");
+		function addChatMessage(text,sender){
+			const message=document.createElement("div");
+			message.className=`chat-message ${sender}`;
+			message.textContent=text;
+			chatMessages.append(message);
+			chatMessages.scrollTop=chatMessages.scrollHeight;
+		}
+		function answerJobQuestion(question){
+			const query=question.toLocaleLowerCase("th").replace(/[.,!?؟。、]/g," ").replace(/\s+/g," ").trim();
+			if(/^(สวัสดี|ดีจ้า|หวัดดี|hello|hi)(ค่ะ|ครับ|คะ)?$/.test(query)){
+				return "สวัสดีค่ะ ถามเกี่ยวกับชื่อตำแหน่ง หมวดหมู่งาน อำเภอ หรือประเภทงานที่มีในหน้าเว็บได้เลยค่ะ";
+			}
+			if(/(ช่วยอะไร|ถามอะไร|ทำอะไรได้|วิธีใช้)/.test(query)){
+				return "ช่วยค้นหาจากรายการงานบนหน้าเว็บได้ค่ะ เช่น ถามว่า “มีงานบัญชีไหม”, “งานในอำเภอเมือง” หรือ “มีงานพาร์ทไทม์อะไรบ้าง”";
+			}
+			const district=districtAliases.find(item=>item.terms.some(term=>query.includes(term)));
+			const category=categories.find(item=>query.includes(item.name))||categories.find(item=>(categoryAliases[item.id]||[]).some(term=>query.includes(term)));
+			let type="";
+			if(/พาร์ท.?ไทม์|part.?time|รายชั่วโมง/.test(query))type="parttime";
+			else if(/สัญญาจ้าง|รายวัน|ชั่วคราว/.test(query))type="contract";
+			else if(/งานประจำ|เต็มเวลา/.test(query))type="fulltime";
+			const asksForOverview=/(มีงานอะไร|งานอะไรบ้าง|ตำแหน่งอะไร|ตำแหน่งงานบ้าง|รายการงาน|งานทั้งหมด|แนะนำงาน)/.test(query);
+			const asksForSalary=/(เงินเดือน|รายได้|ค่าแรง|ค่าจ้าง|เงินเท่าไหร่|ได้เท่าไหร่)/.test(query);
+			const specificTerms=query
+				.replace(/อำเภอเมืองหนองบัวลำภู|เมืองหนองบัวลำภู|อำเภอศรีบุญเรือง|ศรีบุญเรือง|อำเภอสุวรรณคูหา|สุวรรณคูหา|อำเภอนากลาง|นากลาง|อำเภอโนนสัง|โนนสัง|อำเภอนาวัง|นาวัง/g," ")
+				.replace(/มี|ไหม|มั้ย|บ้าง|อะไร|ตำแหน่ง|งาน|ใน|ช่วยหา|หา|อยากได้|ขอดู|แนะนำ|เงินเดือน|รายได้|ค่าแรง|ค่าจ้าง|เท่าไหร่|ครับ|ค่ะ|คะ|หน่อย|ให้หน่อย|ได้ไหม|หรือเปล่า|ประเภท/g," ")
+				.replace(/\s+/g," ").trim();
+			let matches=jobs.filter(job=>
+				(!district||job.district===district.value)
+				&&(!category||job.category===category.id)
+				&&(!type||job.type===type)
+			);
+			if(specificTerms.length>1&&!asksForOverview){
+				const term=specificTerms.toLocaleLowerCase("th");
+				const textMatches=matches.filter(job=>{
+					const categoryName=categories.find(item=>item.id===job.category).name;
+					return `${job.title} ${job.company} ${job.description} ${categoryName}`.toLocaleLowerCase("th").includes(term);
+				});
+				if(textMatches.length)matches=textMatches;
+				else if(!category&&!district&&!type)return "ยังไม่พบตำแหน่งที่ตรงกับคำค้นนี้ในรายการบนหน้าเว็บค่ะ ลองถามด้วยชื่อตำแหน่ง หมวดหมู่ หรืออำเภอที่ต้องการได้เลย";
+			}
+			if(!district&&!category&&!type&&!asksForOverview&&!asksForSalary&&specificTerms.length<=1){
+				return "ขออภัยค่ะ ยังจับใจความคำถามไม่ชัด ลองถามชื่ออาชีพ หมวดหมู่งาน หรืออำเภอ เช่น “มีงานบัญชีไหม” ได้ค่ะ";
+			}
+			if(!matches.length){
+				const scope=district?`ในอำเภอ${district.value}`:category?`ในหมวด${category.name}`:"ตามเงื่อนไขนี้";
+				return `ยังไม่มีตำแหน่งงาน${scope}ในรายการบนหน้าเว็บค่ะ ลองเปลี่ยนคำค้นหรือเลือกดูงานทั้งหมดได้`;
+			}
+			const intro=asksForSalary
+				?"ข้อมูลรายได้ที่แสดงในรายการงานที่ตรงกับคำถาม:\n"
+				:`พบ ${matches.length} ตำแหน่ง${district?`ในอำเภอ${district.value}`:""}${category?` · ${category.name}`:""}${type?` · ${typeNames[type]}`:""}:\n`;
+			const list=matches.slice(0,5).map(job=>`• ${job.title} — ${job.location} — ${job.salary}`).join("\n");
+			const more=matches.length>5?`\nและอีก ${matches.length-5} ตำแหน่ง ดูรายการทั้งหมดได้ที่ส่วนค้นหางานค่ะ`:"";
+			return `${intro}${list}${more}\n\nข้อมูลนี้อ้างอิงจากรายการบนเว็บไซต์ กรุณาตรวจสอบรายละเอียดกับผู้ประกอบการก่อนสมัครค่ะ`;
+		}
+		const chatWidget=document.querySelector("#job-chat");
+		const chatLauncher=document.querySelector("#chat-launcher");
+		function setChatOpen(open){
+			chatWidget.hidden=!open;
+			chatLauncher.setAttribute("aria-expanded",String(open));
+			if(open)document.querySelector("#chat-input").focus();
+			else chatLauncher.focus();
+		}
+		chatLauncher.addEventListener("click",()=>setChatOpen(chatWidget.hidden));
+		document.querySelector("#chat-close").addEventListener("click",()=>setChatOpen(false));
+		document.querySelector("#chat-form").addEventListener("submit",event=>{
+			event.preventDefault();
+			const input=document.querySelector("#chat-input");
+			const question=input.value.trim();
+			if(!question)return;
+			addChatMessage(question,"user");
+			input.value="";
+			addChatMessage(answerJobQuestion(question),"bot");
+		});
+		document.querySelectorAll("[data-question]").forEach(button=>button.addEventListener("click",()=>{
+			document.querySelector("#chat-input").value=button.dataset.question;
+			document.querySelector("#chat-form").requestSubmit();
+		}));
+		document.querySelector("#search-form").addEventListener("submit",event=>{
+			event.preventDefault();
+			renderJobs();
+			document.querySelector("#jobs").scrollIntoView({behavior:"smooth",block:"start"});
+		});
+		categoryGrid.addEventListener("click",event=>{
+			const button=event.target.closest("[data-category]");
+			if(!button)return;
+			const id=button.dataset.category;
+			if(selectedCategories.has(id))selectedCategories.delete(id);else selectedCategories.add(id);
+			renderCategories();
+			renderJobs();
+			syncAccountTracker();
+		});
+		document.querySelector(".filters-panel").addEventListener("change",event=>{
+			if(event.target.name==="category"){
+				if(event.target.checked)selectedCategories.add(event.target.value);
+				else selectedCategories.delete(event.target.value);
+				renderCategories();
+			}
+			renderJobs();
+		});
+		document.querySelector("#clear-filters").addEventListener("click",()=>{
+			document.querySelectorAll('.filters-panel input[type="checkbox"]').forEach(input=>input.checked=false);
+			document.querySelector("#district-filter").value="";
+			document.querySelector("#education-filter").value="";
+			document.querySelector("#salary-filter").value="";
+			document.querySelector("#keyword").value="";
+			document.querySelector("#location").value="";
+			selectedCategories.clear();
+			renderCategories();
+			renderJobs();
+		});
+		const welcomePromo=document.querySelector("#welcome-promo");
+		const promoSeenKey="nextstep-welcome-promo-seen";
+		function hasSeenWelcomePromo(){
+			try{
+				if(localStorage.getItem(promoSeenKey)==="true")return true;
+			}catch(error){
+				console.warn("ไม่สามารถอ่านสถานะโปรโมชันจาก localStorage ได้",error);
+			}
+			try{
+				return sessionStorage.getItem(promoSeenKey)==="true";
+			}catch(error){
+				console.warn("ไม่สามารถอ่านสถานะโปรโมชันจาก sessionStorage ได้",error);
+				return false;
+			}
+		}
+		function rememberWelcomePromo(){
+			try{
+				localStorage.setItem(promoSeenKey,"true");
+				return;
+			}catch(error){
+				console.warn("ไม่สามารถบันทึกสถานะโปรโมชันใน localStorage ได้",error);
+			}
+			try{
+				sessionStorage.setItem(promoSeenKey,"true");
+			}catch(error){
+				console.warn("ไม่สามารถบันทึกสถานะโปรโมชันใน sessionStorage ได้",error);
+			}
+		}
+		welcomePromo.addEventListener("close",rememberWelcomePromo);
+		welcomePromo.querySelector(".promo-close").addEventListener("click",()=>welcomePromo.close());
+		welcomePromo.addEventListener("click",event=>{
+			if(event.target===welcomePromo)welcomePromo.close();
+			if(event.target.closest("a[href]")){
+				rememberWelcomePromo();
+				if(event.target.closest('a[href="#jobs"]'))welcomePromo.close();
+			}
+		});
+		const themeToggle=document.querySelector("#theme-toggle");
+		function updateThemeToggle(){
+			const isDark=document.documentElement.dataset.theme==="dark";
+			themeToggle.textContent=isDark?"☀ โหมดสว่าง":"☾ โหมดมืด";
+			themeToggle.setAttribute("aria-label",isDark?"เปิดโหมดสว่าง":"เปิดโหมดมืด");
+			themeToggle.setAttribute("aria-pressed",String(isDark));
+		}
+		themeToggle.addEventListener("click",()=>{
+			const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";
+			document.documentElement.dataset.theme=theme;
+			updateThemeToggle();
+			try{
+				localStorage.setItem("nextstep-theme",theme);
+			}catch(error){
+				console.error("บันทึกการตั้งค่าโหมดสีไม่สำเร็จ",error);
+				notify("เปลี่ยนโหมดแล้ว แต่บันทึกการตั้งค่าไว้ใช้ครั้งถัดไปไม่สำเร็จ",true);
+			}
+		});
+		updateThemeToggle();
+		if(!hasSeenWelcomePromo())setTimeout(()=>welcomePromo.showModal(),500);
+		renderCategories();
+		renderJobs();
+	</script>
+</body>
+</html>

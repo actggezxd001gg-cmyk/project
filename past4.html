@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="แดชบอร์ดสรุปสถิติประกาศงานและความสนใจตามหมวดหมู่">
+	<title>แดชบอร์ดงานและความสนใจ | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{--ink:#131b23;--muted:#75818d;--line:#e2e7eb;--paper:#f4f6f7;--blue:#2878e5;--deep:#101820;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}
+		body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font)}
+		body.auth-pending main,body.auth-pending footer{visibility:hidden}
+		.topbar{min-height:68px;background:var(--deep);color:#fff}
+		.topbar-inner{width:min(1160px,calc(100% - 40px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}
+		.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--blue);font-size:15px}
+		.brand small{display:block;color:#aab5bf;font:400 9px var(--font);letter-spacing:1.5px}
+		.nav{display:flex;align-items:center;gap:14px}
+		.nav a,.nav span{color:#d2dae1;text-decoration:none;font-size:12px}
+		.nav a:hover{color:#fff}
+		.nav button{padding:7px 10px;border:1px solid #53606d;border-radius:5px;background:transparent;color:#fff;font:inherit;font-size:11px;cursor:pointer}
+		main{width:min(1160px,calc(100% - 40px));margin:auto;padding:40px 0 56px}
+		.intro{margin-bottom:20px}
+		.eyebrow{color:var(--blue);font:700 10px Manrope,sans-serif;letter-spacing:2px}
+		h1{margin:8px 0;font-size:clamp(27px,5vw,38px)}
+		.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+		.notice{margin-bottom:18px;padding:11px 14px;border:1px solid #ead8aa;border-radius:5px;background:#fff9e9;color:#6b551c;font-size:11px;line-height:1.7}
+		.chart-status{margin:0 0 16px;color:var(--muted);font-size:11px}
+		.chart-status.error{color:#b42318}
+		.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+		.metric{padding:16px;border:1px solid var(--line);border-radius:7px;background:#fff}
+		.metric span{display:block;color:var(--muted);font-size:11px}
+		.metric strong{display:block;margin-top:3px;font:700 25px Manrope,var(--font);color:var(--ink)}
+		.charts{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:16px;align-items:stretch}
+		.panel{min-width:0;padding:20px;border:1px solid var(--line);border-radius:8px;background:#fff}
+		.panel h2{margin:0;font-size:16px}
+		.panel-intro{margin:4px 0 18px;color:var(--muted);font-size:11px;line-height:1.7}
+		.pie-layout{display:grid;justify-items:center;gap:18px}
+		.pie-chart{position:relative;width:min(220px,65vw);aspect-ratio:1;border-radius:50%;background:#e8edf1}
+		.pie-chart:after{position:absolute;inset:26%;display:grid;place-items:center;border-radius:50%;background:#fff;content:"ความสนใจ";color:var(--muted);font-size:11px}
+		.legend{display:grid;width:100%;gap:8px}
+		.legend-item{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:11px}
+		.legend-swatch{width:10px;height:10px;border-radius:2px}
+		.legend-item span:nth-child(2){color:#4f5b66}
+		.legend-item strong{font:600 11px Manrope,var(--font)}
+		.bar-chart{display:grid;gap:12px}
+		.bar-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(100px,1.5fr) 32px 32px;align-items:center;gap:8px}
+		.bar-label{overflow:hidden;color:#4f5b66;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+		.bar-track{display:grid;gap:3px}
+		.bar{height:8px;min-width:2px;border-radius:5px}
+		.bar.jobs{background:#2878e5}
+		.bar.interests{background:#52b788}
+		.bar-value{text-align:right;font:600 10px Manrope,var(--font)}
+		.chart-key{display:flex;gap:15px;margin-top:18px;color:var(--muted);font-size:10px}
+		.chart-key span{display:flex;align-items:center;gap:6px}
+		.key-dot{width:9px;height:9px;border-radius:2px}
+		footer{padding:17px 20px;border-top:1px solid #e0e5e9;color:#7d8790;text-align:center;font-size:10px}
+		@media(max-width:760px){.charts{grid-template-columns:1fr}}
+		@media(max-width:520px){.topbar-inner,main{width:calc(100% - 28px)}.topbar-inner{min-height:60px}.nav{gap:8px}.nav span{max-width:85px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav a{font-size:10px}.nav button{padding:6px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:21px}.panel{padding:16px}.bar-row{grid-template-columns:minmax(90px,1fr) minmax(70px,1.2fr) 26px 26px;gap:6px}.bar-label{font-size:9px}}
+		body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#e7efff 0,transparent 34%),var(--paper)}
+		.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#101820,#192b3d);box-shadow:0 5px 20px #1018201a}
+		.topbar-inner{min-height:74px}.brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:0 5px 14px #2878e555}
+		.nav a{padding:8px 10px;border-radius:8px;transition:background .18s}.nav a:hover{background:#ffffff12;color:#fff}
+		main{width:min(1180px,calc(100% - 48px));padding:36px 0 58px}
+		.intro{margin-bottom:22px;padding:26px 29px;border:1px solid #ffffff18;border-radius:17px;background:linear-gradient(120deg,#142b43,#1f4569);box-shadow:0 15px 34px #152b4318;color:#fff}
+		.eyebrow{color:#a8c9ff}.intro h1{font-size:clamp(29px,4vw,39px);letter-spacing:-.4px}.intro p{color:#c4d2e0;font-size:12px}
+		.notice{padding:12px 15px;border-color:#dfeafa;border-radius:9px;background:#f1f7ff;color:#365472}
+		.chart-status{width:fit-content;min-height:29px;padding:6px 10px;border:1px solid #e6edf2;border-radius:999px;background:#fff}
+		.chart-status.error{border-color:#f1d8d6;background:#fff5f4}
+		.metrics{gap:13px}.metric{position:relative;overflow:hidden;padding:18px;border-color:#e7edf2;border-radius:13px;box-shadow:0 7px 22px #172a3d08}
+		.metric:before{position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#2878e5,#72aaf4);content:""}
+		.metric:nth-child(2):before{background:linear-gradient(90deg,#52b788,#8bd4b2)}.metric:nth-child(3):before{background:linear-gradient(90deg,#8b6bd6,#b5a2e8)}
+		.metric strong{font-size:28px}
+		.panel{padding:21px;border-color:#e7edf2;border-radius:14px;box-shadow:0 7px 22px #172a3d08}
+		.panel h2{font-size:15px}.panel-intro{font-size:10px}
+		.pie-chart{box-shadow:0 8px 22px #172a3d10;transition:transform .2s}.pie-chart:hover{transform:scale(1.025)}
+		.legend{gap:7px}.legend-item{min-height:36px;padding:6px 9px;border:1px solid #edf1f4;border-radius:8px;background:#fafbfd}
+		.bar-chart{gap:14px}.bar-row{min-height:27px;grid-template-columns:minmax(95px,1fr) minmax(100px,1.5fr) 35px 35px}
+		.bar{height:10px;transition:width .3s ease}.bar.jobs{background:linear-gradient(90deg,#2878e5,#4e98f2)}.bar.interests{background:linear-gradient(90deg,#38a979,#68c597)}
+		.chart-key span{padding:6px 9px;border:1px solid #edf1f4;border-radius:7px;background:#fafbfd}
+		button:focus-visible,a:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:760px){.charts{grid-template-columns:1fr}.intro{padding:22px;border-radius:14px}}
+		@media(max-width:520px){.topbar-inner,main{width:calc(100% - 28px)}.intro{padding:20px 17px}.metrics{gap:7px}.metric{padding:13px;border-radius:11px}.metric strong{font-size:21px}.panel{padding:14px;border-radius:11px}.bar-row{grid-template-columns:minmax(68px,1fr) minmax(65px,1.2fr) 25px 25px;gap:5px}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body class="auth-pending">
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXTSTEP<small>FIND WORK THAT MOVES YOU</small></span></a>
+			<nav class="nav" aria-label="เมนูหลัก"><span id="account-name"></span><a href="index.html">กลับหน้าหางาน</a><button id="logout" type="button">ออกจากระบบ</button></nav>
+		</div>
+	</header>
+	<main>
+		<section class="intro" aria-labelledby="page-title">
+			<div class="eyebrow">JOBS & CANDIDATE INTEREST</div>
+			<h1 id="page-title">แดชบอร์ดงานและความสนใจ</h1>
+			<p>ดูสถิติประกาศงานและความสนใจของผู้สมัคร แยกตามหมวดหมู่</p>
+		</section>
+		<aside class="notice" role="note"><strong>ความเป็นส่วนตัว:</strong> กราฟแสดงเฉพาะข้อมูลสรุปและไม่เปิดเผยข้อมูลติดต่อ</aside>
+		<p class="chart-status" id="chart-status" role="status" aria-live="polite">กำลังโหลดสถิติจากเซิร์ฟเวอร์...</p>
+		<section class="metrics" aria-label="สรุปข้อมูล">
+			<div class="metric"><span>ตำแหน่งงานที่ฝาก</span><strong id="total-jobs">0</strong></div>
+			<div class="metric"><span>ผู้สมัครที่สนใจ</span><strong id="total-interests">0</strong></div>
+			<div class="metric"><span>หมวดหมู่งาน</span><strong id="category-count">0</strong></div>
+		</section>
+		<div class="charts">
+			<section class="panel" aria-labelledby="pie-title">
+				<h2 id="pie-title">สัดส่วนความสนใจตามหมวดหมู่</h2>
+				<p class="panel-intro">กราฟวงกลมแสดงจำนวนผู้สมัครที่สนใจในแต่ละหมวด</p>
+				<div class="pie-layout">
+					<div class="pie-chart" id="interest-pie" role="img" aria-label="กราฟวงกลมสัดส่วนความสนใจ"></div>
+					<div class="legend" id="interest-legend" aria-label="คำอธิบายกราฟวงกลม"></div>
+				</div>
+			</section>
+			<section class="panel" aria-labelledby="bar-title">
+				<h2 id="bar-title">ตำแหน่งงานเทียบกับความสนใจ</h2>
+				<p class="panel-intro">กราฟแท่งแสดงจำนวนงานที่ฝากและความสนใจในแต่ละหมวด</p>
+				<div class="bar-chart" id="category-bars" role="img" aria-label="กราฟแท่งจำนวนงานและความสนใจ"></div>
+				<div class="chart-key" aria-label="คำอธิบายกราฟแท่ง"><span><i class="key-dot" style="background:#2878e5"></i>ตำแหน่งงาน</span><span><i class="key-dot" style="background:#52b788"></i>ความสนใจ</span></div>
+			</section>
+		</div>
+	</main>
+	<footer>NEXTSTEP · โอกาสใหม่ เริ่มต้นได้ทุกวัน</footer>
+	<script>
+		const apiBase="http://127.0.0.1:8765";
+		const loginUrl="http://127.0.0.1:3000/past5.html";
+		const chartStatus=document.querySelector("#chart-status");
+		async function requireSession(){
+			const response=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+			const session=await response.json();
+			if(!response.ok||!session.authenticated){
+				location.replace(loginUrl);
+				return false;
+			}
+			document.querySelector("#account-name").textContent=session.name;
+			document.body.classList.remove("auth-pending");
+			return true;
+		}
+		function renderDashboard(data){
+			document.querySelector("#total-jobs").textContent=data.totalJobs;
+			document.querySelector("#total-interests").textContent=data.totalInterests;
+			document.querySelector("#category-count").textContent=data.categoryCount;
+			const pie=document.querySelector("#interest-pie");
+			let angle=0;
+			const segments=data.categories.filter(item=>item.interests>0).map(item=>{
+				const start=angle;
+				angle+=item.interests/data.totalInterests*360;
+				return `${item.color} ${start}deg ${angle}deg`;
+			});
+			pie.style.background=segments.length?`conic-gradient(${segments.join(",")})`:"#e8edf1";
+			pie.setAttribute("aria-label",`กราฟวงกลมความสนใจ รวม ${data.totalInterests} รายการ`);
+			document.querySelector("#interest-legend").innerHTML=data.categories.map(item=>`
+				<div class="legend-item"><i class="legend-swatch" style="background:${item.color}"></i><span>${item.name}</span><strong>${item.interests} คน</strong></div>`).join("");
+			const maxValue=Math.max(1,...data.categories.flatMap(item=>[item.jobs,item.interests]));
+			document.querySelector("#category-bars").innerHTML=data.categories.map(item=>`
+				<div class="bar-row" aria-label="${item.name}: ตำแหน่งงาน ${item.jobs}, ความสนใจ ${item.interests}">
+					<span class="bar-label">${item.name}</span>
+					<span class="bar-track" aria-hidden="true">
+						<i class="bar jobs" style="width:${item.jobs?item.jobs/maxValue*100:0}%"></i>
+						<i class="bar interests" style="width:${item.interests?item.interests/maxValue*100:0}%"></i>
+					</span>
+					<strong class="bar-value">${item.jobs}</strong>
+					<strong class="bar-value">${item.interests}</strong>
+				</div>`).join("");
+			chartStatus.classList.remove("error");
+			chartStatus.textContent=data.totalJobs+data.totalInterests===0
+				?"ยังไม่มีข้อมูลประกาศงานหรือความสนใจ"
+				:"อัปเดตจากข้อมูลที่บันทึกในเครื่องนี้แล้ว";
+		}
+		async function loadDashboard(){
+			const response=await fetch(`${apiBase}/api/stats`,{credentials:"include"});
+			const data=await response.json();
+			if(response.status===401){
+				location.replace(loginUrl);
+				return;
+			}
+			if(!response.ok)throw new Error(data.error||"โหลดสถิติไม่สำเร็จ");
+			renderDashboard(data);
+		}
+		document.querySelector("#logout").addEventListener("click",async()=>{
+			try{
+				const response=await fetch(`${apiBase}/api/auth/logout`,{method:"POST",credentials:"include"});
+				if(!response.ok)throw new Error("ออกจากระบบไม่สำเร็จ");
+				location.replace(loginUrl);
+			}catch(error){
+				chartStatus.classList.add("error");
+				chartStatus.textContent=`ออกจากระบบไม่สำเร็จ: ${error.message}`;
+			}
+		});
+		requireSession().then(authenticated=>{
+			if(authenticated)return loadDashboard();
+		}).catch(error=>{
+			document.body.classList.remove("auth-pending");
+			chartStatus.classList.add("error");
+			chartStatus.textContent=`ตรวจสอบการเข้าสู่ระบบไม่สำเร็จ: ${error.message} กรุณาเริ่มเซิร์ฟเวอร์ในเครื่องก่อน`;
+		});
+	</script>
+</body>
+</html>

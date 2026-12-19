@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101820">
+	<meta name="description" content="เข้าสู่ระบบหรือสมัครสมาชิก NEXTSTEP เพื่อใช้งานแดชบอร์ด">
+	<title>เข้าสู่ระบบ | NEXTSTEP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{color-scheme:light;--ink:#172431;--muted:#71808e;--line:#e3eaf0;--blue:#2878e5;--deep:#101c29;--font:"IBM Plex Sans Thai",sans-serif}
+		*{box-sizing:border-box}
+		body{min-height:100vh;margin:0;display:grid;grid-template-rows:auto 1fr auto;background:#f2f5f8;color:var(--ink);font-family:var(--font)}
+		.topbar{position:relative;z-index:1;background:var(--deep);color:#fff}
+		.topbar-inner{width:min(1160px,calc(100% - 48px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:1px}
+		.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#4b9bff,#236bd0);box-shadow:0 6px 16px #2878e54d;font-size:16px}
+		.brand small{display:block;color:#9eacb9;font:400 9px var(--font);letter-spacing:1.5px}
+		.topbar a.home{padding:9px 13px;border:1px solid #ffffff30;border-radius:9px;color:#dce5ed;text-decoration:none;font-size:12px;transition:background .18s,color .18s}
+		.topbar a.home:hover{background:#ffffff12;color:#fff}
+		main{width:min(1160px,calc(100% - 48px));margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 440px;align-items:center;gap:clamp(44px,8vw,112px);padding:28px 0}
+		.hero{position:relative;isolation:isolate;max-width:560px;padding:16px 0}
+		.hero:before{position:absolute;z-index:-1;top:50%;left:-90px;width:460px;height:460px;border:1px solid #dfe7ef;border-radius:50%;content:"";transform:translateY(-50%)}
+		.hero:after{position:absolute;z-index:-1;top:50%;left:-42px;width:360px;height:360px;border:1px solid #e4ebf1;border-radius:50%;content:"";transform:translateY(-50%)}
+		.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #dce8f4;border-radius:99px;background:#fff;color:#4275ad;font:700 9px Manrope,sans-serif;letter-spacing:1.5px}
+		.hero-tag:before{width:7px;height:7px;border-radius:50%;background:#55b88a;box-shadow:0 0 0 4px #55b88a20;content:""}
+		.hero h2{max-width:520px;margin:22px 0 14px;font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.35;letter-spacing:-.7px}
+		.hero h2 span{color:var(--blue)}
+		.hero-copy{max-width:430px;margin:0;color:#697987;font-size:14px;line-height:1.9}
+		.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+		.hero-points li{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e2e9ef;border-radius:9px;background:#ffffffa8;color:#526373;font-size:11px}
+		.hero-points li:before{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e8f5ee;color:#35875e;font-size:11px;font-weight:700;content:"✓"}
+		.card{position:relative;overflow:hidden;padding:34px;border:1px solid #e4eaf0;border-radius:18px;background:#fff;box-shadow:0 22px 65px #20334a12}
+		.card:before{position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#2878e5,#56bd91);content:""}
+		.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font:700 9px Manrope,sans-serif;letter-spacing:1.8px}
+		.eyebrow:before{width:7px;height:7px;border-radius:50%;background:#52b788;content:""}
+		h1{margin:10px 0 5px;font-size:27px;font-weight:600;letter-spacing:-.3px}
+		.intro{margin:0 0 23px;color:var(--muted);font-size:12px;line-height:1.8}
+		.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:20px;padding:5px;border:1px solid #e8edf2;border-radius:10px;background:#f4f7f9}
+		.tabs button{min-height:39px;padding:8px;border:0;border-radius:7px;background:transparent;color:#687887;font:inherit;font-size:12px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+		.tabs button[aria-selected="true"]{background:#fff;color:var(--blue);box-shadow:0 2px 7px #17232e12;font-weight:600}
+		.fields{display:grid;gap:15px}
+		.field{display:grid;gap:6px}
+		.field label{font-size:11px;font-weight:500}
+		.field input{width:100%;height:45px;padding:0 12px;border:1px solid #dce4eb;border-radius:8px;background:#fff;color:var(--ink);outline:0;font:inherit;font-size:12px;transition:border-color .18s,box-shadow .18s}
+		.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2878e51a}
+		.submit{width:100%;min-height:45px;margin-top:19px;padding:11px;border:0;border-radius:9px;background:linear-gradient(135deg,#3988f0,#216bce);box-shadow:0 5px 13px #2878e52b;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:transform .18s,box-shadow .18s}
+		.submit:hover{box-shadow:0 8px 17px #2878e540;transform:translateY(-1px)}
+		.submit:disabled{opacity:.6;cursor:wait;transform:none}
+		.status{min-height:1.5em;margin:12px 0 0;padding:3px 1px;color:#287448;font-size:11px;line-height:1.7}
+		.status.error{padding:8px 10px;border-radius:8px;background:#fff4f3;color:#b42318}
+		.password-hint{margin:0;color:var(--muted);font-size:10px}
+		.remember-row{display:flex;align-items:center;gap:8px;margin-top:13px;color:#687887;font-size:11px;cursor:pointer}
+		.remember-row input{width:15px;height:15px;margin:0;accent-color:var(--blue)}
+		.admin-link{display:block;width:fit-content;margin:11px auto 0;padding:6px 9px;border-radius:7px;color:#687887;text-align:center;text-decoration:none;font-size:11px;transition:background .18s,color .18s}
+		.admin-link:hover{background:#eef5ff;color:var(--blue)}
+		footer{padding:16px 20px;border-top:1px solid #e1e8ee;color:#7d8994;text-align:center;font-size:10px}
+		button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #80b4ff;outline-offset:3px}
+		@media(max-width:860px){main{grid-template-columns:minmax(0,1fr) 400px;gap:32px}.hero h2{font-size:34px}.hero-points{gap:7px}.hero-points li{padding:8px 9px;font-size:10px}.card{padding:29px}}
+		@media(max-width:680px){.topbar-inner{width:calc(100% - 36px);min-height:66px}main{width:min(460px,calc(100% - 32px));grid-template-columns:1fr;gap:20px;padding:30px 0 38px}.hero{padding:0}.hero:before,.hero:after{display:none}.hero-tag{font-size:8px}.hero h2{margin:12px 0 6px;font-size:27px;line-height:1.35}.hero-copy{font-size:11px}.hero-points{display:none}.card{padding:28px 24px;border-radius:15px}}
+		@media(max-width:380px){.brand{font-size:15px}.brand-mark{width:33px;height:33px}.topbar a.home{padding:8px 9px;font-size:11px}.card{padding:25px 19px}}
+		@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+	</style>
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="brand" href="index.html"><span class="brand-mark">N</span><span>NEXTSTEP<small>FIND WORK THAT MOVES YOU</small></span></a>
+			<a class="home" href="index.html">กลับหน้าหางาน</a>
+		</div>
+	</header>
+	<main>
+		<section class="hero" aria-label="เกี่ยวกับ NEXTSTEP">
+			<div class="hero-tag">YOUR NEXT OPPORTUNITY STARTS HERE</div>
+			<h2>ก้าวต่อไปในเส้นทางงาน<br><span>เริ่มต้นที่นี่</span></h2>
+			<p class="hero-copy">ค้นหาโอกาสที่ใช่ จัดการโปรไฟล์ และติดตามงานที่คุณสนใจได้ในที่เดียว</p>
+			<ul class="hero-points">
+				<li>งานที่ตรงกับคุณ</li>
+				<li>ติดตามสถานะได้ง่าย</li>
+			</ul>
+		</section>
+		<section class="card" aria-labelledby="page-title">
+			<div class="eyebrow">WELCOME TO NEXTSTEP</div>
+			<h1 id="page-title">เข้าสู่ระบบ</h1>
+			<p class="intro">เข้าสู่ระบบหรือสมัครสมาชิกเพื่อจัดการโปรไฟล์และติดตามงานที่สนใจ</p>
+			<div class="tabs" role="tablist" aria-label="เลือกการใช้งาน">
+				<button id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">เข้าสู่ระบบ</button>
+				<button id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel">สมัครสมาชิก</button>
+			</div>
+			<form id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+				<div class="fields">
+					<div class="field"><label for="login-email">อีเมล</label><input id="login-email" name="email" type="email" maxlength="254" autocomplete="username" required></div>
+					<div class="field"><label for="login-password">รหัสผ่าน</label><input id="login-password" name="password" type="password" maxlength="128" autocomplete="current-password" required></div>
+				</div>
+				<label class="remember-row"><input name="rememberMe" type="checkbox" value="true"><span>จดจำการเข้าสู่ระบบบนอุปกรณ์นี้ 30 วัน (ไม่บันทึกรหัสผ่าน)</span></label>
+				<button class="submit" type="submit">เข้าสู่แดชบอร์ด</button>
+				<p class="status" role="status" aria-live="polite"></p>
+				<a class="admin-link" href="reset-password.html">ลืมรหัสผ่าน?</a>
+			</form>
+			<a class="admin-link" href="admin-login.html">เข้าสู่ระบบสำหรับผู้ดูแลระบบ</a>
+			<form id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
+				<div class="fields">
+					<div class="field"><label for="register-name">ชื่อ-นามสกุล</label><input id="register-name" name="name" maxlength="120" autocomplete="name" required></div>
+					<div class="field"><label for="register-nickname">ชื่อเล่น</label><input id="register-nickname" name="nickname" maxlength="60" autocomplete="nickname"></div>
+					<div class="field"><label for="register-phone">เบอร์โทรศัพท์</label><input id="register-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+					<div class="field"><label for="register-email">อีเมล</label><input id="register-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+					<div class="field"><label for="register-password">รหัสผ่าน</label><input id="register-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><p class="password-hint">ใช้รหัสผ่านอย่างน้อย 12 ตัวอักษร</p></div>
+				</div>
+				<button class="submit" type="submit">สมัครและสร้างโปรไฟล์</button>
+				<p class="status" role="status" aria-live="polite"></p>
+			</form>
+		</section>
+	</main>
+	<footer>NEXTSTEP · โอกาสใหม่ เริ่มต้นได้ทุกวัน</footer>
+	<script>
+		const apiHost=location.hostname==="localhost"?"localhost":"127.0.0.1";
+		const apiBase=`http://${apiHost}:8765`;
+		function getLandingPage(session){
+			return new URL(session.isAdmin?"profile.html":"my-profile.html",location.href).href;
+		}
+		const loginTab=document.querySelector("#login-tab");
+		const registerTab=document.querySelector("#register-tab");
+		const loginPanel=document.querySelector("#login-panel");
+		const registerPanel=document.querySelector("#register-panel");
+		function selectTab(register){
+			loginTab.setAttribute("aria-selected",String(!register));
+			registerTab.setAttribute("aria-selected",String(register));
+			loginPanel.hidden=register;
+			registerPanel.hidden=!register;
+			document.querySelector("#page-title").textContent=register?"สมัครสมาชิก":"เข้าสู่ระบบ";
+		}
+		loginTab.addEventListener("click",()=>selectTab(false));
+		registerTab.addEventListener("click",()=>selectTab(true));
+		async function checkSession(){
+			const response=await fetch(`${apiBase}/api/auth/session`,{credentials:"include"});
+			const session=await response.json();
+			if(response.ok&&session.authenticated)location.replace(getLandingPage(session));
+		}
+		async function submitAuthForm(form,path,accountType){
+			const button=form.querySelector(".submit");
+			const status=form.querySelector(".status");
+			button.disabled=true;
+			status.classList.remove("error");
+			status.textContent="กำลังตรวจสอบ...";
+			try{
+				const response=await fetch(`${apiBase}${path}`,{
+					method:"POST",
+					credentials:"include",
+					headers:{"Content-Type":"application/json"},
+					body:JSON.stringify({...Object.fromEntries(new FormData(form).entries()),...(accountType?{accountType}:{})})
+				});
+				const result=await response.json();
+				if(!response.ok){
+					status.classList.add("error");
+					status.textContent=result.error||"ดำเนินการไม่สำเร็จ";
+					return;
+				}
+				location.assign(getLandingPage(result));
+			}catch(error){
+				status.classList.add("error");
+				status.textContent=`เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ: ${error.message}`;
+			}finally{
+				button.disabled=false;
+			}
+		}
+		loginPanel.addEventListener("submit",event=>{
+			event.preventDefault();
+			submitAuthForm(loginPanel,"/api/auth/login","user");
+		});
+		registerPanel.addEventListener("submit",event=>{
+			event.preventDefault();
+			submitAuthForm(registerPanel,"/api/auth/register");
+		});
+		checkSession().catch(error=>{
+			loginPanel.querySelector(".status").classList.add("error");
+			loginPanel.querySelector(".status").textContent=`ตรวจสอบสถานะ Login ไม่สำเร็จ: ${error.message}`;
+		});
+	</script>
+</body>
+</html>
